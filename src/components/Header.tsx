@@ -239,13 +239,13 @@ export function Header() {
 
                                 {/* Dropdown - RTL position aligned to right */}
                                 {cat.subCategories && cat.subCategories.length > 0 && activeDropdown === cat.id && (
-                                    <div className="absolute top-full right-0 w-60 pt-2 z-[100] animate-in fade-in slide-in-from-top-2 duration-200">
+                                    <div className="absolute top-full right-0 w-max min-w-[15rem] max-w-none pt-2 z-[100] animate-in fade-in slide-in-from-top-2 duration-200">
                                         <div className="bg-white border border-gray-100 shadow-2xl rounded-2xl overflow-hidden py-4 text-right">
                                             {cat.subCategories.map((sub) => (
                                                 <Link
                                                     key={sub}
                                                     to={`/category/${encodeURIComponent(cat.name)}/${encodeURIComponent(sub)}`}
-                                                    className="block px-8 py-3 text-[16px] font-bold text-gray-600 hover:text-primary hover:bg-gray-50 transition-all border-r-4 border-transparent hover:border-primary"
+                                                    className="block whitespace-nowrap px-8 py-3 text-[16px] font-bold text-gray-600 hover:text-primary hover:bg-gray-50 transition-all border-r-4 border-transparent hover:border-primary"
                                                 >
                                                     {sub}
                                                 </Link>
