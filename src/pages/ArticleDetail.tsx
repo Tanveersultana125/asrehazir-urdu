@@ -219,7 +219,7 @@ const ArticleDetail: React.FC = () => {
                 </h1>
 
                 {article.subHeadline && (
-                    <p className="text-xl md:text-3xl text-gray-600 font-serif italic mb-8 leading-relaxed border-r-4 border-primary pr-6 py-2">
+                    <p className="text-xl md:text-3xl text-gray-600 font-serif not-italic mb-8 leading-relaxed border-r-4 border-primary pr-6 py-2">
                         {article.subHeadline}
                     </p>
                 )}
