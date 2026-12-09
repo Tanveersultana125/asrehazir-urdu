@@ -245,11 +245,13 @@ export function Header() {
                                 {cat.subCategories && cat.subCategories.length > 0 && activeDropdown === cat.id && (
                                     <div className="absolute top-full right-0 w-max min-w-[15rem] max-w-none pt-2 z-[100] animate-in fade-in slide-in-from-top-2 duration-200">
                                         <div className="bg-white border border-gray-100 shadow-2xl rounded-2xl overflow-hidden py-4 text-right">
-                                            {cat.subCategories.map((sub) => (
+                                            {cat.subCategories.map((sub, i) => (
                                                 <Link
                                                     key={sub}
                                                     to={`/category/${encodeURIComponent(cat.name)}/${encodeURIComponent(sub)}`}
-                                                    className="block whitespace-nowrap px-8 py-3 text-[16px] font-bold text-gray-600 hover:text-primary hover:bg-gray-50 transition-all border-r-4 border-transparent hover:border-primary"
+                                                    className={i === 0
+                                                        ? "block whitespace-nowrap px-8 py-3 mb-1 text-[17px] font-black text-primary bg-primary/5 border-r-4 border-primary border-b border-b-gray-100 hover:bg-primary/10 transition-all"
+                                                        : "block whitespace-nowrap px-8 py-3 text-[16px] font-bold text-gray-600 hover:text-primary hover:bg-gray-50 transition-all border-r-4 border-transparent hover:border-primary"}
                                                 >
                                                     {sub}
                                                 </Link>
@@ -314,12 +316,12 @@ export function Header() {
                                             </Link>
                                             {cat.subCategories && cat.subCategories.length > 0 && (
                                                 <ul className="pr-4 pb-2 flex flex-col gap-3">
-                                                    {cat.subCategories.slice(0, 5).map(sub => (
+                                                    {cat.subCategories.slice(0, 5).map((sub, i) => (
                                                         <li key={sub}>
                                                             <Link
                                                                 to={`/category/${encodeURIComponent(cat.name)}/${encodeURIComponent(sub)}`}
                                                                 onClick={() => setIsMenuOpen(false)}
-                                                                className="text-sm font-bold text-gray-500 hover:text-primary"
+                                                                className={i === 0 ? "text-[15px] font-black text-primary" : "text-sm font-bold text-gray-500 hover:text-primary"}
                                                             >
                                                                 • {sub}
                                                             </Link>
