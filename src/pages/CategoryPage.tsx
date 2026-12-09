@@ -5,7 +5,8 @@ import { useNews } from '../hooks/useNews';
 
 const stripHtml = (html: string) => {
     const doc = new DOMParser().parseFromString(html, 'text/html');
-    return doc.body.textContent || "";
+    // Pasted text often uses non-breaking spaces, which stops lines wrapping between words
+    return (doc.body.textContent || "").replace(/\s+/g, " ").trim();
 };
 
 export function CategoryPage() {

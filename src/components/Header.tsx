@@ -200,17 +200,17 @@ export function Header() {
 
                 {/* Navigation - Standard RTL Flex */}
                 <nav className={`w-full border-t border-gray-100 py-1 hidden md:block`}>
-                    <ul className="flex flex-row flex-wrap items-center gap-x-1 gap-y-0 px-6">
+                    <ul className="flex flex-row flex-wrap items-center gap-x-0 gap-y-0 px-4">
                         {/* صفحہ اول (Home) */}
                         <li>
-                            <Link to="/" className={`whitespace-nowrap px-3 xl:px-4 py-2 text-[16px] lg:text-[18px] font-bold hover:text-primary transition-colors relative group ${location.pathname === '/' ? 'text-primary border-primary' : 'text-gray-700'}`}>
+                            <Link to="/" className={`whitespace-nowrap px-2 xl:px-3 py-2 text-[15px] lg:text-[17px] font-bold hover:text-primary transition-colors relative group ${location.pathname === '/' ? 'text-primary border-primary' : 'text-gray-700'}`}>
                                 صفحہ اول
                                 <span className={`absolute bottom-0 right-0 h-0.5 transition-all duration-300 bg-primary ${location.pathname === '/' ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
                             </Link>
                         </li>
                         {livePageEnabled && (
                             <li>
-                                <Link to="/live" className={`whitespace-nowrap px-3 xl:px-4 py-2 text-[16px] lg:text-[18px] font-bold hover:text-red-700 transition-colors relative group ${location.pathname === '/live' ? 'text-red-600' : 'text-red-500'}`}>
+                                <Link to="/live" className={`whitespace-nowrap px-2 xl:px-3 py-2 text-[15px] lg:text-[17px] font-bold hover:text-red-700 transition-colors relative group ${location.pathname === '/live' ? 'text-red-600' : 'text-red-500'}`}>
                                     <span className="flex flex-row-reverse items-center gap-1.5">
                                         <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-ping flex-shrink-0"></span>
                                         لائیو
@@ -230,7 +230,7 @@ export function Header() {
                             >
                                 <Link
                                     to={`/category/${encodeURIComponent(cat.name)}`}
-                                    className="whitespace-nowrap px-3 xl:px-4 py-2 text-[16px] lg:text-[18px] font-bold text-gray-700 hover:text-primary transition-colors flex flex-row items-center gap-1"
+                                    className="whitespace-nowrap px-2 xl:px-3 py-2 text-[15px] lg:text-[17px] font-bold text-gray-700 hover:text-primary transition-colors flex flex-row items-center gap-1"
                                 >
                                     {cat.name}
                                     {cat.subCategories && cat.subCategories.length > 0 && <ChevronDown size={14} className="mt-1" />}
@@ -258,7 +258,7 @@ export function Header() {
 
                         {/* Static Footer Links */}
                         <li>
-                            <Link to="/about-us" className="whitespace-nowrap px-3 xl:px-4 py-2 text-[16px] lg:text-[18px] font-bold text-gray-700 hover:text-primary transition-colors relative group">
+                            <Link to="/about-us" className="whitespace-nowrap px-2 xl:px-3 py-2 text-[15px] lg:text-[17px] font-bold text-gray-700 hover:text-primary transition-colors relative group">
                                 ہمارے بارے میں
                                 <span className="absolute bottom-0 right-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full bg-primary"></span>
                             </Link>

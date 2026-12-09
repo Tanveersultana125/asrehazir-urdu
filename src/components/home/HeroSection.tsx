@@ -41,7 +41,7 @@ export function HeroSection({ leadStory, className = "" }: HeroSectionProps) {
                 <h1 className={`font-black text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-[2.4] py-2 text-gray-900 group-hover:text-primary transition-colors duration-400 ${leadStory.titleFont || 'font-serif'}`}>
                     {leadStory.title}
                 </h1>
-                <p className={`text-lg md:text-2xl text-gray-500 leading-[2] break-normal line-clamp-2 mt-1 md:mt-2 opacity-80 font-medium ${leadStory.contentFont || 'font-sans'}`}>
+                <p className={`text-lg md:text-2xl text-gray-500 leading-[2] line-clamp-2 mt-1 md:mt-2 opacity-80 font-medium ${leadStory.contentFont || 'font-sans'}`}>
                     {leadStory.excerpt}
                 </p>
                 <div className="mt-2 flex flex-col sm:flex-row-reverse sm:items-center gap-2 sm:gap-5 text-[14px] text-gray-400 font-bold tracking-wide">
