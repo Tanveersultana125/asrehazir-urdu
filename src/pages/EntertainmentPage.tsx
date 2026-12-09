@@ -84,7 +84,7 @@ export function EntertainmentPage() {
 
                         {/* Content - 4 Cols */}
                         <div className="md:col-span-4 flex flex-col justify-center p-6 md:p-0">
-                            <h2 className="text-3xl font-bold leading-[2.2] text-secondary mb-4 group-hover:text-accent transition-colors">
+                            <h2 className="text-3xl font-bold !leading-[2.2] text-secondary mb-4 group-hover:text-accent transition-colors">
                                 {featured.title}
                             </h2>
                             <p className="text-gray-600 font-sans text-sm md:text-base leading-relaxed mb-6 line-clamp-4">
@@ -134,7 +134,7 @@ export function EntertainmentPage() {
 
                                     {/* Content */}
                                     <div className="flex flex-col">
-                                        <h4 className="text-base font-bold leading-[2.2] text-secondary mb-2 line-clamp-2 group-hover:text-accent transition-colors">
+                                        <h4 className="text-base font-bold !leading-[2.2] text-secondary mb-2 line-clamp-2 group-hover:text-accent transition-colors">
                                             {item.title}
                                         </h4>
                                         <div className="flex items-center text-[10px] text-gray-400 font-sans uppercase tracking-wide">
@@ -162,7 +162,7 @@ export function EntertainmentPage() {
                                     <Link key={item.id} to={`/news/${item.id}`} className="flex items-center gap-3 border-b border-gray-50 pb-3 last:border-0 hover:bg-gray-50 p-2 -mx-2 rounded transition-colors group cursor-pointer block">
                                         <PlayCircle size={16} className="text-gray-300 group-hover:text-accent flex-shrink-0" />
                                         <div className="flex flex-col">
-                                            <h5 className="text-sm font-bold text-secondary leading-[2.2] line-clamp-1 group-hover:text-accent transition-colors">
+                                            <h5 className="text-sm font-bold text-secondary !leading-[2.2] line-clamp-1 group-hover:text-accent transition-colors">
                                                 {item.title}
                                             </h5>
                                             <div className="flex gap-2 text-[10px] items-center mt-1">

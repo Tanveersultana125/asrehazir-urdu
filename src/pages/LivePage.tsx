@@ -143,7 +143,7 @@ export function LivePage() {
                                                     </span>
                                                 </div>
 
-                                                <h2 className={`text-lg md:text-xl font-black text-gray-900 leading-[2.2] mb-2 group-hover:text-red-600 transition-colors ${article.titleFont || 'font-serif'}`}>
+                                                <h2 className={`text-lg md:text-xl font-black text-gray-900 !leading-[2.2] mb-2 group-hover:text-red-600 transition-colors ${article.titleFont || 'font-serif'}`}>
                                                     {article.title}
                                                 </h2>
 

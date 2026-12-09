@@ -54,7 +54,7 @@ export function TelanganaSection({ featured, items }: TelanganaSectionProps) {
 
                     {/* Content Container */}
                     <div className="flex-1 flex flex-col justify-center h-full pt-2 text-right">
-                        <h3 className={`text-xl md:text-2xl font-bold leading-[2.2] text-secondary mb-3 group-hover:underline decoration-accent decoration-2 underline-offset-4 ${featured.titleFont || ''}`}>
+                        <h3 className={`text-xl md:text-2xl font-bold !leading-[2.2] text-secondary mb-3 group-hover:underline decoration-accent decoration-2 underline-offset-4 ${featured.titleFont || ''}`}>
                             {featured.title}
                         </h3>
                         <p className={`text-gray-600 font-sans text-sm leading-relaxed mb-4 line-clamp-3 ${featured.contentFont || ''}`}>
@@ -82,7 +82,7 @@ export function TelanganaSection({ featured, items }: TelanganaSectionProps) {
 
                             {/* Content */}
                             <div className="flex-1 flex flex-col justify-between h-full py-0.5">
-                                <h4 className={`text-sm font-bold text-secondary leading-[2.2] line-clamp-3 group-hover:text-accent transition-colors ${item.titleFont || ''}`}>
+                                <h4 className={`text-sm font-bold text-secondary !leading-[2.2] line-clamp-3 group-hover:text-accent transition-colors ${item.titleFont || ''}`}>
                                     {item.title}
                                 </h4>
                                 <div className="text-[10px] text-gray-400 font-sans uppercase tracking-wider flex flex-row items-center mt-auto">

@@ -46,7 +46,7 @@ export function Sidebar({ offbeatItems = [], topStories = [] }: SidebarProps) {
                                     </div>
                                 )}
                                 <div className="flex flex-col justify-center w-full text-right">
-                                    <h4 className={`font-bold text-xs leading-[2.2] text-gray-800 line-clamp-2 group-hover:text-accent transition-colors ${story.titleFont || 'font-serif'}`}>
+                                    <h4 className={`font-bold text-xs !leading-[2.2] text-gray-800 line-clamp-2 group-hover:text-accent transition-colors ${story.titleFont || 'font-serif'}`}>
                                         {story.title}
                                     </h4>
                                     <span className="text-[10px] text-gray-400 font-sans mt-1">{story.time}</span>
@@ -72,7 +72,7 @@ export function Sidebar({ offbeatItems = [], topStories = [] }: SidebarProps) {
                             <Link key={`${item.id}-${idx}`} to={`/news/${item.id}`} className="p-4 border-b border-gray-100 last:border-0 relative pr-8 hover:bg-gray-50 transition-colors cursor-pointer group block text-right">
                                 <div className="absolute right-4 top-6 w-1.5 h-1.5 rounded-full bg-gray-300 group-hover:bg-accent transition-colors"></div>
                                 <span className="text-[10px] text-gray-400 font-sans mb-1 block">{item.time}</span>
-                                <h3 className={`font-bold text-sm leading-[2.2] text-gray-800 line-clamp-2 group-hover:text-accent transition-colors ${item.titleFont || 'font-serif'}`}>
+                                <h3 className={`font-bold text-sm !leading-[2.2] text-gray-800 line-clamp-2 group-hover:text-accent transition-colors ${item.titleFont || 'font-serif'}`}>
                                     {item.title}
                                 </h3>
                             </Link>

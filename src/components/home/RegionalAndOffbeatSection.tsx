@@ -54,7 +54,7 @@ export function RegionalAndOffbeatSection({ regionalItems = [] }: RegionalSectio
                         </div>
                         <div className="flex-1 flex flex-col justify-start py-0.5">
                             <span className="text-[12px] text-gray-400 font-sans mb-1 block">{item.time}</span>
-                            <h3 className="font-serif font-bold text-sm leading-[2.2] text-gray-800 line-clamp-3 group-hover:text-accent transition-colors">
+                            <h3 className="font-serif font-bold text-sm !leading-[2.2] text-gray-800 line-clamp-3 group-hover:text-accent transition-colors">
                                 {item.title}
                             </h3>
                         </div>

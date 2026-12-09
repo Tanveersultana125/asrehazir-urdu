@@ -53,7 +53,7 @@ export function LatestNewsSection({ items = [] }: LatestNewsSectionProps) {
                             className="bg-white border border-gray-100 p-6 h-auto flex flex-col justify-between hover:border-accent hover:premium-shadow transition-all duration-300 cursor-pointer overflow-hidden group rounded-sm text-right"
                         >
                             <div>
-                                <h3 className={`font-black text-lg text-secondary leading-[2.2] mb-3 group-hover:text-accent transition-colors decoration-accent/30 decoration-2 underline-offset-8 group-hover:underline ${item.titleFont || 'font-serif'}`}>
+                                <h3 className={`font-black text-lg text-secondary !leading-[2.2] mb-3 group-hover:text-accent transition-colors decoration-accent/30 decoration-2 underline-offset-8 group-hover:underline ${item.titleFont || 'font-serif'}`}>
                                     {item.title}
                                 </h3>
                                 <p className="font-sans text-xs text-gray-500 leading-relaxed line-clamp-2 opacity-80">

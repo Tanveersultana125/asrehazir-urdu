@@ -52,7 +52,7 @@ export function HyderabadSection({ featured, items }: HyderabadSectionProps) {
 
                     {/* Content Container - Fixed Height for alignment */}
                     <div className="flex-1 flex flex-col h-[260px] py-1 text-right">
-                        <h3 className="text-xl md:text-2xl font-bold leading-[2.2] text-secondary mb-3 group-hover:underline decoration-accent decoration-2 underline-offset-4 line-clamp-2">
+                        <h3 className="text-xl md:text-2xl font-bold !leading-[2.2] text-secondary mb-3 group-hover:underline decoration-accent decoration-2 underline-offset-4 line-clamp-2">
                             {featured.title}
                         </h3>
                         <p className="text-gray-600 font-sans text-sm leading-[1.8] mb-4 line-clamp-3">
@@ -80,7 +80,7 @@ export function HyderabadSection({ featured, items }: HyderabadSectionProps) {
 
                             {/* Content */}
                             <div className="flex-1 flex flex-col justify-center h-full py-0.5 w-full">
-                                <h4 className="text-sm font-bold text-secondary leading-[2.2] line-clamp-2 group-hover:text-accent transition-colors mb-1.5">
+                                <h4 className="text-sm font-bold text-secondary !leading-[2.2] line-clamp-2 group-hover:text-accent transition-colors mb-1.5">
                                     {item.title}
                                 </h4>
                                 <div className="text-[10px] text-gray-400 font-sans flex flex-row items-center">

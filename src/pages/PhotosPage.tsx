@@ -86,7 +86,7 @@ export function PhotosPage() {
 
                             {/* Content */}
                             <div className="flex flex-col">
-                                <h2 className="text-base font-bold leading-[2.2] text-secondary group-hover:text-accent transition-colors line-clamp-2">
+                                <h2 className="text-base font-bold !leading-[2.2] text-secondary group-hover:text-accent transition-colors line-clamp-2">
                                     {item.title}
                                 </h2>
                                 <div className="flex items-center justify-between mt-2 text-[10px] text-gray-400 font-sans uppercase tracking-wide">

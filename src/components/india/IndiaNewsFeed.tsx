@@ -81,7 +81,7 @@ export function IndiaNewsFeed({ items }: IndiaNewsFeedProps) {
                                         </span>
                                     )}
                                 </div>
-                                <h2 className="text-xl font-bold leading-[2.2] text-secondary mb-3 group-hover:text-accent transition-colors line-clamp-2">
+                                <h2 className="text-xl font-bold !leading-[2.2] text-secondary mb-3 group-hover:text-accent transition-colors line-clamp-2">
                                     {article.title}
                                 </h2>
                                 <p className="text-gray-600 font-sans text-sm leading-relaxed mb-3 line-clamp-3">
