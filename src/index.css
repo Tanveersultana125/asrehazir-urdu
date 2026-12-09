@@ -129,7 +129,7 @@
   h4,
   h5,
   h6 {
-    line-height: 1.9;
+    line-height: 2.2;
     @apply font-bold;
   }
 

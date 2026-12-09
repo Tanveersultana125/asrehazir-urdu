@@ -36,7 +36,7 @@ export function NewsSection({ title, items, variant = 'grid' }: NewsSectionProps
                                 {item.category}
                             </span>
                         </div>
-                        <h3 className="font-serif font-bold text-lg leading-[1.9] text-gray-900 group-hover:text-accent transition-colors mb-2">
+                        <h3 className="font-serif font-bold text-lg leading-[2.2] text-gray-900 group-hover:text-accent transition-colors mb-2">
                             {item.title}
                         </h3>
                         <span className="text-xs text-gray-400 font-sans">{item.time}</span>
@@ -70,7 +70,7 @@ export function VideoSection({ items }: { items: NewsItem[] }) {
                                 </div>
                             </div>
                         </div>
-                        <h3 className="font-serif font-bold text-base leading-[1.9] group-hover:text-accent transition-colors text-gray-100">
+                        <h3 className="font-serif font-bold text-base leading-[2.2] group-hover:text-accent transition-colors text-gray-100">
                             {item.title}
                         </h3>
                     </Link>

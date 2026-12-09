@@ -62,7 +62,7 @@ export function BusinessFeed({ featured, newsItems, marketBriefs }: BusinessFeed
 
                 {/* Content */}
                 <div className="flex flex-col gap-3">
-                    <h2 className="text-2xl md:text-3xl font-bold leading-[1.9] text-gray-900 group-hover:text-accent transition-colors">
+                    <h2 className="text-2xl md:text-3xl font-bold leading-[2.2] text-gray-900 group-hover:text-accent transition-colors">
                         {featured.title}
                     </h2>
                     <p className="text-gray-600 font-sans text-sm md:text-base leading-relaxed max-w-4xl line-clamp-3">
@@ -112,7 +112,7 @@ export function BusinessFeed({ featured, newsItems, marketBriefs }: BusinessFeed
                             {/* Right: Content */}
                             <div className="flex flex-col py-0.5 justify-between w-full">
                                 <div>
-                                    <h4 className="text-base font-bold leading-[1.9] text-secondary mb-2 group-hover:text-accent transition-colors line-clamp-2">
+                                    <h4 className="text-base font-bold leading-[2.2] text-secondary mb-2 group-hover:text-accent transition-colors line-clamp-2">
                                         {article.title}
                                     </h4>
                                     <p className="text-gray-500 font-sans text-xs leading-relaxed line-clamp-2 mb-2 hidden sm:block">
@@ -146,7 +146,7 @@ export function BusinessFeed({ featured, newsItems, marketBriefs }: BusinessFeed
                             <Link key={item.id} to={`/news/${item.id}`} className="group flex items-start gap-3 py-3 border-b border-gray-100 last:border-0 cursor-pointer hover:bg-gray-50 -mx-2 px-2 transition-colors rounded block">
                                 <span className="mt-1.5 w-1.5 h-1.5 bg-accent rounded-full flex-shrink-0"></span>
                                 <div className="flex flex-col">
-                                    <h5 className="text-sm font-bold text-secondary leading-[1.9] group-hover:text-accent transition-colors">
+                                    <h5 className="text-sm font-bold text-secondary leading-[2.2] group-hover:text-accent transition-colors">
                                         {item.title}
                                     </h5>
                                     <span className="text-[10px] text-gray-400 font-sans uppercase mt-1">

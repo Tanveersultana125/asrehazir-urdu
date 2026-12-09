@@ -12,7 +12,7 @@ export function ContactPage() {
                     <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 border border-gray-200 text-primary text-sm font-black mb-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
                         <Zap size={14} className="animate-pulse" /> ہم سے رابطہ کریں
                     </div>
-                    <h1 className="text-5xl md:text-7xl font-black text-white mb-6 leading-[1.9] animate-in fade-in slide-in-from-bottom-6 duration-1000">
+                    <h1 className="text-5xl md:text-7xl font-black text-white mb-6 leading-[2.2] animate-in fade-in slide-in-from-bottom-6 duration-1000">
                         عالمی <span className="text-primary italic">نیوز ڈیسک</span>
                     </h1>
                     <p className="text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto font-medium leading-relaxed">
@@ -56,7 +56,7 @@ export function ContactPage() {
                 <div className="mt-20 grid md:grid-cols-2 gap-12 items-center text-right">
                     <div className="space-y-8">
                         <div>
-                            <h2 className="text-4xl font-black text-zinc-900 mb-4 leading-[1.9]">
+                            <h2 className="text-4xl font-black text-zinc-900 mb-4 leading-[2.2]">
                                 عالمی مارکیٹ میں <br /><span className="text-primary italic">ہماری موجودگی</span>
                             </h2>
                             <p className="text-zinc-500 text-lg leading-relaxed">
@@ -115,7 +115,7 @@ export function AboutPage() {
                 <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent opacity-50"></div>
                 <div className="max-w-4xl mx-auto relative z-10">
                     <h2 className="text-primary text-sm font-black uppercase tracking-[0.4em] mb-4">ہمارا ورثہ</h2>
-                    <h1 className="text-6xl md:text-8xl font-black text-zinc-900 leading-[1.9] mb-8">
+                    <h1 className="text-6xl md:text-8xl font-black text-zinc-900 leading-[2.2] mb-8">
                         صحافت کی <br /><span className="text-primary italic underline decoration-zinc-900/10 decoration-8 underline-offset-[12px]">آواز</span>
                     </h1>
                     <p className="text-zinc-500 text-lg md:text-3xl max-w-2xl mx-auto italic py-6 border-y border-zinc-100">
@@ -130,7 +130,7 @@ export function AboutPage() {
                         <div className="inline-block p-3 bg-zinc-900 rounded-2xl text-white shadow-xl">
                             <Info size={32} />
                         </div>
-                        <h3 className="text-4xl font-black text-zinc-900 uppercase leading-[1.9]">
+                        <h3 className="text-4xl font-black text-zinc-900 uppercase leading-[2.2]">
                             ہمارا سفر <span className="text-primary">&</span> وژن
                         </h3>
                     </div>
@@ -189,7 +189,7 @@ export function AdvertisementsPage() {
                 <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
                 <div className="max-w-4xl mx-auto relative z-10">
                     <Megaphone size={48} className="text-white mx-auto mb-6 animate-bounce" />
-                    <h1 className="text-6xl md:text-8xl font-black text-white uppercase leading-[1.9] mb-6">
+                    <h1 className="text-6xl md:text-8xl font-black text-white uppercase leading-[2.2] mb-6">
                         اپنی <span className="italic underline decoration-white/20 decoration-8 underline-offset-[14px]">نشو و نما</span> بڑھائیں
                     </h1>
                     <p className="text-white/90 text-lg md:text-2xl font-medium max-w-2xl mx-auto opacity-90 leading-relaxed">
@@ -263,7 +263,7 @@ export function GuestColumnsPage() {
                             <span className="text-primary font-black uppercase tracking-[0.3em] text-sm flex items-center gap-2">
                                 <div className="w-10 h-0.5 bg-primary"></div> اپنی تحریر ارسال کریں
                             </span>
-                            <h1 className="text-6xl font-black text-zinc-900 uppercase leading-[1.9]">
+                            <h1 className="text-6xl font-black text-zinc-900 uppercase leading-[2.2]">
                                 عالمی <span className="text-primary italic underline decoration-zinc-100 decoration-8 underline-offset-8">آرکائیو</span> کے لیے لکھیں
                             </h1>
                         </div>
