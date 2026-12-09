@@ -28,6 +28,10 @@ const FALLBACK_CATEGORIES: CategoryDoc[] = [
     { id: 'f10', name: 'جرائم اور حادثات', subCategories: ['مقامی جرائم', 'تحقیقات', 'سیکیورٹی', 'حادثات'], order: 10 },
 ];
 
+// Photos and Videos stay as categories (admin, Must Watch strip) but are not shown in the top menu
+const HIDDEN_IN_NAV = ['تصویریں', 'فوٹو گیلری', 'ویڈیوز', 'ویڈیو'];
+const navOnly = (cats: CategoryDoc[]) => cats.filter(c => !HIDDEN_IN_NAV.includes(c.name));
+
 export function Header() {
     const currentDate = format(new Date(), 'EEEE, MMMM do, yyyy');
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -51,9 +55,9 @@ export function Header() {
         const q = query(collection(db, 'categories_urdu'), orderBy('order', 'asc'));
         const unsubCats = onSnapshot(q, (snap) => {
             const cats = snap.docs.map(doc => ({ id: doc.id, ...doc.data() })) as CategoryDoc[];
-            setCategories(cats.length > 0 ? cats : FALLBACK_CATEGORIES);
+            setCategories(navOnly(cats.length > 0 ? cats : FALLBACK_CATEGORIES));
         }, (_err) => {
-            setCategories(FALLBACK_CATEGORIES);
+            setCategories(navOnly(FALLBACK_CATEGORIES));
         });
 
         return () => {
