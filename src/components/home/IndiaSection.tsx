@@ -26,7 +26,7 @@ export function IndiaSection({ featured, items }: IndiaSectionProps) {
             <div className="flex flex-row items-center justify-between mb-6 border-b border-gray-200 pb-2">
                 <div className="flex flex-row items-center gap-3">
                     <div className="w-3 h-8 bg-accent"></div>
-                    <h2 className="text-2xl font-black tracking-tight text-secondary">
+                    <h2 className="text-2xl font-black text-secondary">
                         بھارت
                     </h2>
                 </div>
@@ -51,7 +51,7 @@ export function IndiaSection({ featured, items }: IndiaSectionProps) {
                     </div>
 
                     <div className="flex-1 flex flex-col h-full py-1 text-right">
-                        <h3 className="text-xl font-bold leading-[1.4] text-secondary mb-3 group-hover:underline decoration-accent decoration-2 underline-offset-4 line-clamp-2">
+                        <h3 className="text-xl font-bold leading-[1.9] text-secondary mb-3 group-hover:underline decoration-accent decoration-2 underline-offset-4 line-clamp-2">
                             {featured.title}
                         </h3>
                         <p className="text-gray-600 font-sans text-sm leading-[1.8] mb-3 line-clamp-3">
@@ -72,7 +72,7 @@ export function IndiaSection({ featured, items }: IndiaSectionProps) {
                             <div className="mt-2.5 ml-3 w-1.5 h-1.5 bg-gray-300 group-hover:bg-accent flex-shrink-0 transition-colors"></div>
 
                             <div className="flex flex-col w-full">
-                                <h4 className="text-sm font-bold text-secondary leading-snug line-clamp-1 group-hover:text-accent transition-colors">
+                                <h4 className="text-sm font-bold text-secondary leading-[1.9] line-clamp-1 group-hover:text-accent transition-colors">
                                     {item.title}
                                 </h4>
                                 <div className="flex flex-row items-center mt-1">

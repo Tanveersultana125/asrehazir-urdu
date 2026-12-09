@@ -27,7 +27,7 @@ export function TelanganaSection({ featured, items }: TelanganaSectionProps) {
             <div className="flex flex-row items-center justify-between mb-6 border-b border-gray-200 pb-2">
                 <div className="flex flex-row items-center gap-3">
                     <div className="w-2 md:w-3 h-6 md:h-8 bg-accent"></div>
-                    <h2 className="text-xl md:text-2xl font-black tracking-tight text-secondary uppercase">
+                    <h2 className="text-xl md:text-2xl font-black text-secondary uppercase">
                         دکن نیوز
                     </h2>
                 </div>
@@ -54,7 +54,7 @@ export function TelanganaSection({ featured, items }: TelanganaSectionProps) {
 
                     {/* Content Container */}
                     <div className="flex-1 flex flex-col justify-center h-full pt-2 text-right">
-                        <h3 className={`text-xl md:text-2xl font-bold leading-tight text-secondary mb-3 group-hover:underline decoration-accent decoration-2 underline-offset-4 ${featured.titleFont || ''}`}>
+                        <h3 className={`text-xl md:text-2xl font-bold leading-[1.9] text-secondary mb-3 group-hover:underline decoration-accent decoration-2 underline-offset-4 ${featured.titleFont || ''}`}>
                             {featured.title}
                         </h3>
                         <p className={`text-gray-600 font-sans text-sm leading-relaxed mb-4 line-clamp-3 ${featured.contentFont || ''}`}>
@@ -82,7 +82,7 @@ export function TelanganaSection({ featured, items }: TelanganaSectionProps) {
 
                             {/* Content */}
                             <div className="flex-1 flex flex-col justify-between h-full py-0.5">
-                                <h4 className={`text-sm font-bold text-secondary leading-snug line-clamp-3 group-hover:text-accent transition-colors ${item.titleFont || ''}`}>
+                                <h4 className={`text-sm font-bold text-secondary leading-[1.9] line-clamp-3 group-hover:text-accent transition-colors ${item.titleFont || ''}`}>
                                     {item.title}
                                 </h4>
                                 <div className="text-[10px] text-gray-400 font-sans uppercase tracking-wider flex flex-row items-center mt-auto">

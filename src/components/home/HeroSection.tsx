@@ -38,7 +38,7 @@ export function HeroSection({ leadStory, className = "" }: HeroSectionProps) {
                     <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shadow-[0_0_10px_rgba(170,121,45,0.5)]"></span>
                     <span className="text-[14px] font-black text-primary uppercase tracking-widest">اہم خبر</span>
                 </div>
-                <h1 className={`font-black text-3xl sm:text-4xl md:text-6xl lg:text-7xl leading-[1.15] text-gray-900 group-hover:text-primary transition-colors duration-400 ${leadStory.titleFont || 'font-serif'}`}>
+                <h1 className={`font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-[1.9] text-gray-900 group-hover:text-primary transition-colors duration-400 ${leadStory.titleFont || 'font-serif'}`}>
                     {leadStory.title}
                 </h1>
                 <p className={`text-lg md:text-2xl text-gray-500 leading-relaxed line-clamp-2 mt-1 md:mt-2 opacity-80 font-medium ${leadStory.contentFont || 'font-sans'}`}>

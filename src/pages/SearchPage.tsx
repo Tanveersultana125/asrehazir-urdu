@@ -50,7 +50,7 @@ export function SearchPage() {
                 {/* Main Content - 8 Columns */}
                 <div className="lg:col-span-8 flex flex-col">
                     <div className="mb-8 border-b-2 border-primary pb-2 flex flex-row-reverse justify-between items-end">
-                        <h1 className="text-3xl md:text-5xl font-black text-gray-900 uppercase tracking-tight">
+                        <h1 className="text-3xl md:text-5xl font-black text-gray-900 uppercase">
                             تلاش کے نتائج
                         </h1>
                         <span className="text-lg font-bold text-primary hidden md:block italic">

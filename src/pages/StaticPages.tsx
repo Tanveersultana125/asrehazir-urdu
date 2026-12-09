@@ -12,7 +12,7 @@ export function ContactPage() {
                     <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 border border-gray-200 text-primary text-sm font-black mb-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
                         <Zap size={14} className="animate-pulse" /> ہم سے رابطہ کریں
                     </div>
-                    <h1 className="text-5xl md:text-7xl font-black text-white mb-6 tracking-tighter leading-none animate-in fade-in slide-in-from-bottom-6 duration-1000">
+                    <h1 className="text-5xl md:text-7xl font-black text-white mb-6 leading-[1.9] animate-in fade-in slide-in-from-bottom-6 duration-1000">
                         عالمی <span className="text-primary italic">نیوز ڈیسک</span>
                     </h1>
                     <p className="text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto font-medium leading-relaxed">
@@ -56,7 +56,7 @@ export function ContactPage() {
                 <div className="mt-20 grid md:grid-cols-2 gap-12 items-center text-right">
                     <div className="space-y-8">
                         <div>
-                            <h2 className="text-4xl font-black text-zinc-900 tracking-tighter mb-4 leading-tight">
+                            <h2 className="text-4xl font-black text-zinc-900 mb-4 leading-[1.9]">
                                 عالمی مارکیٹ میں <br /><span className="text-primary italic">ہماری موجودگی</span>
                             </h2>
                             <p className="text-zinc-500 text-lg leading-relaxed">
@@ -115,7 +115,7 @@ export function AboutPage() {
                 <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent opacity-50"></div>
                 <div className="max-w-4xl mx-auto relative z-10">
                     <h2 className="text-primary text-sm font-black uppercase tracking-[0.4em] mb-4">ہمارا ورثہ</h2>
-                    <h1 className="text-6xl md:text-8xl font-black text-zinc-900 tracking-tighter leading-[1.1] mb-8">
+                    <h1 className="text-6xl md:text-8xl font-black text-zinc-900 leading-[1.9] mb-8">
                         صحافت کی <br /><span className="text-primary italic underline decoration-zinc-900/10 decoration-8 underline-offset-[12px]">آواز</span>
                     </h1>
                     <p className="text-zinc-500 text-lg md:text-3xl max-w-2xl mx-auto italic py-6 border-y border-zinc-100">
@@ -130,7 +130,7 @@ export function AboutPage() {
                         <div className="inline-block p-3 bg-zinc-900 rounded-2xl text-white shadow-xl">
                             <Info size={32} />
                         </div>
-                        <h3 className="text-4xl font-black text-zinc-900 uppercase leading-tight">
+                        <h3 className="text-4xl font-black text-zinc-900 uppercase leading-[1.9]">
                             ہمارا سفر <span className="text-primary">&</span> وژن
                         </h3>
                     </div>
@@ -170,7 +170,7 @@ export function AboutPage() {
                         ].map((v, i) => (
                             <div key={i} className="space-y-4 border-r border-white/10 pr-8">
                                 <span className="text-primary font-black italic text-4xl opacity-50">0{i + 1}</span>
-                                <h4 className="text-2xl font-black tracking-tight">{v.title}</h4>
+                                <h4 className="text-2xl font-black">{v.title}</h4>
                                 <p className="text-zinc-500 text-sm leading-relaxed">{v.desc}</p>
                             </div>
                         ))}
@@ -189,7 +189,7 @@ export function AdvertisementsPage() {
                 <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
                 <div className="max-w-4xl mx-auto relative z-10">
                     <Megaphone size={48} className="text-white mx-auto mb-6 animate-bounce" />
-                    <h1 className="text-6xl md:text-8xl font-black text-white uppercase tracking-tighter leading-none mb-6">
+                    <h1 className="text-6xl md:text-8xl font-black text-white uppercase leading-[1.9] mb-6">
                         اپنی <span className="italic underline decoration-white/20 decoration-8 underline-offset-[14px]">نشو و نما</span> بڑھائیں
                     </h1>
                     <p className="text-white/90 text-lg md:text-2xl font-medium max-w-2xl mx-auto opacity-90 leading-relaxed">
@@ -204,7 +204,7 @@ export function AdvertisementsPage() {
                         <div className="w-16 h-16 bg-primary/5 rounded-[2rem] flex items-center justify-center text-primary mb-8 border border-primary/20 group-hover:rotate-12 transition-transform">
                             <Globe size={32} />
                         </div>
-                        <h3 className="text-3xl font-black text-zinc-900 uppercase tracking-tight mb-4">ڈیجیٹل رئیل اسٹیٹ</h3>
+                        <h3 className="text-3xl font-black text-zinc-900 uppercase mb-4">ڈیجیٹل رئیل اسٹیٹ</h3>
                         <p className="text-zinc-500 mb-8 font-medium">ہماری ویب اور موبائل ایپس میں اعلیٰ نمائش والے بینر سلاٹس اور نیٹو انٹیگریشن۔</p>
                         <ul className="space-y-4 mb-10">
                             {[
@@ -224,7 +224,7 @@ export function AdvertisementsPage() {
                         <div className="w-16 h-16 bg-white/5 rounded-[2rem] flex items-center justify-center text-primary mb-8 border border-white/10 group-hover:rotate-12 transition-transform">
                             <PenTool size={32} />
                         </div>
-                        <h3 className="text-3xl font-black text-white uppercase tracking-tight mb-4 text-white">مواد کا اشتراک</h3>
+                        <h3 className="text-3xl font-black text-white uppercase mb-4 text-white">مواد کا اشتراک</h3>
                         <p className="text-zinc-500 mb-8 font-medium">پیشہ ورانہ طور پر تیار کردہ سپانسر شدہ کہانیوں کے ذریعے ہمارے قارئین کے ساتھ براہ راست مشغول ہوں۔</p>
                         <ul className="space-y-4 mb-10">
                             {[
@@ -263,7 +263,7 @@ export function GuestColumnsPage() {
                             <span className="text-primary font-black uppercase tracking-[0.3em] text-sm flex items-center gap-2">
                                 <div className="w-10 h-0.5 bg-primary"></div> اپنی تحریر ارسال کریں
                             </span>
-                            <h1 className="text-6xl font-black text-zinc-900 uppercase leading-none tracking-tighter">
+                            <h1 className="text-6xl font-black text-zinc-900 uppercase leading-[1.9]">
                                 عالمی <span className="text-primary italic underline decoration-zinc-100 decoration-8 underline-offset-8">آرکائیو</span> کے لیے لکھیں
                             </h1>
                         </div>
@@ -331,19 +331,19 @@ export function PrivacyPolicyPage() {
                     <div className="w-12 h-12 bg-zinc-900 rounded-2xl flex items-center justify-center text-white shadow-lg">
                         <Shield size={24} />
                     </div>
-                    <h1 className="text-4xl md:text-6xl font-black text-zinc-900 uppercase tracking-tighter">رازداری کا <span className="text-primary">چارٹر</span></h1>
+                    <h1 className="text-4xl md:text-6xl font-black text-zinc-900 uppercase">رازداری کا <span className="text-primary">چارٹر</span></h1>
                 </div>
 
                 <div className="prose prose-zinc max-w-none space-y-12 text-zinc-600 leading-relaxed font-medium">
                     <section className="space-y-4">
-                        <h3 className="text-3xl font-black text-zinc-900 uppercase tracking-tight flex items-center gap-3">
+                        <h3 className="text-3xl font-black text-zinc-900 uppercase flex items-center gap-3">
                             <div className="w-6 h-1 bg-primary"></div> صارف کے ڈیٹا کی سالمیت
                         </h3>
                         <p>عصر حاضر میں، آپ کی عددی اور ذاتی شناخت کو انکرپشن کے اعلیٰ ترین درجے کے ساتھ رکھا جاتا ہے۔ ہم نیوز لیٹر سبسکرپشنز کے لیے ای میل ایڈریس اور آپ کے فنکشنل تجربے کو بہتر بنانے کے لیے بنیادی براؤزنگ ٹیلی میٹری جیسی ضروری معلومات جمع کرتے ہیں۔</p>
                     </section>
 
                     <section className="space-y-4 p-8 bg-zinc-50 rounded-[2.5rem] border border-zinc-100 text-right">
-                        <h3 className="text-2xl font-black text-zinc-900 uppercase tracking-tight">معلومات کا اطلاق</h3>
+                        <h3 className="text-2xl font-black text-zinc-900 uppercase">معلومات کا اطلاق</h3>
                         <ul className="space-y-3 list-none p-0">
                             {[
                                 "ذاتی نوعیت کی خبروں کی فیڈ کو ہم آہنگ کرنا۔",
@@ -359,7 +359,7 @@ export function PrivacyPolicyPage() {
                     </section>
 
                     <section className="space-y-4">
-                        <h3 className="text-3xl font-black text-zinc-900 uppercase tracking-tight flex items-center gap-3">
+                        <h3 className="text-3xl font-black text-zinc-900 uppercase flex items-center gap-3">
                             <div className="w-6 h-1 bg-primary"></div> سائبر سیکیورٹی اور تحفظ
                         </h3>
                         <p>ہمارا سرور آرکیٹیکچر ملٹی لیئر فائر والز اور انڈسٹری کے معروف SSL سرٹیفکیٹ استعمال کرتا ہے۔ ہم کبھی بھی انفرادی صارف پروفائلز کو تھرڈ پارٹی ڈیٹا بروکرز کو فروخت نہیں کرتے ہیں۔ آپ کی رازداری کوئی فیچر نہیں ہے؛ یہ ایک بنیادی حق ہے۔</p>
@@ -378,7 +378,7 @@ export function TermsOfUsePage() {
                     <div className="w-12 h-12 bg-zinc-900 rounded-2xl flex items-center justify-center text-white shadow-lg">
                         <Scale size={24} />
                     </div>
-                    <h1 className="text-4xl md:text-6xl font-black text-zinc-900 uppercase tracking-tighter">استعمال کے <span className="text-primary">پروٹوکولز</span></h1>
+                    <h1 className="text-4xl md:text-6xl font-black text-zinc-900 uppercase">استعمال کے <span className="text-primary">پروٹوکولز</span></h1>
                 </div>
 
                 <div className="space-y-12 text-right">
@@ -389,7 +389,7 @@ export function TermsOfUsePage() {
                         { t: "04. دعووں کی حد", d: "عصر حاضر ایک معلوماتی پورٹل کے طور پر کام کرتا ہے۔ ہم اپنے خبروں کے تجزیے کی بنیاد پر کیے گئے آزادانہ اقدامات یا انفرادی تشریحات کے ذمہ دار نہیں ہیں۔" }
                     ].map((item, idx) => (
                         <div key={idx} className="group p-10 rounded-[3rem] border border-zinc-100 hover:border-primary transition-all duration-500">
-                            <h3 className="text-2xl font-black text-zinc-900 uppercase mb-4 group-hover:text-primary transition-colors tracking-tight">{item.t}</h3>
+                            <h3 className="text-2xl font-black text-zinc-900 uppercase mb-4 group-hover:text-primary transition-colors">{item.t}</h3>
                             <p className="text-zinc-500 leading-relaxed font-medium text-lg">{item.d}</p>
                         </div>
                     ))}

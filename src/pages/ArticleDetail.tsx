@@ -214,7 +214,7 @@ const ArticleDetail: React.FC = () => {
                     </div>
                 )}
 
-                <h1 className={`text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-gray-900 leading-[1.35] mb-4 md:mb-6 tracking-tight ${article.titleFont || 'font-serif'}`}>
+                <h1 className={`text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-gray-900 leading-[1.9] mb-4 md:mb-6 ${article.titleFont || 'font-serif'}`}>
                     {article.title}
                 </h1>
 

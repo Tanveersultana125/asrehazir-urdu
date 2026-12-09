@@ -55,7 +55,7 @@ export function VideosPage() {
                     <span className="text-primary">ویڈیوز</span>
                 </div>
 
-                <h1 className="text-4xl md:text-6xl font-black text-gray-900 uppercase tracking-tight mb-4 flex flex-row-reverse items-center justify-center gap-3">
+                <h1 className="text-4xl md:text-6xl font-black text-gray-900 uppercase mb-4 flex flex-row-reverse items-center justify-center gap-3">
                     <Video size={40} className="text-primary" />
                     ویڈیوز
                 </h1>

@@ -58,7 +58,7 @@ export function LivePage() {
                             <span className="text-4xl grayscale opacity-50">📡</span>
                         </div>
                         <div className="space-y-4">
-                            <h2 className="text-3xl font-black text-gray-900 font-serif tracking-tight">لائیو اپ ڈیٹس فی الحال دستیاب نہیں ہیں</h2>
+                            <h2 className="text-3xl font-black text-gray-900 font-serif">لائیو اپ ڈیٹس فی الحال دستیاب نہیں ہیں</h2>
                             <p className="text-gray-500 max-w-sm font-medium leading-[1.8] mx-auto">
                                 لائیو کوریج فی الحال معطل ہے۔ براہ کرم تازہ ترین خبروں اور اپ ڈیٹس کے لیے کچھ دیر بعد دوبارہ چیک کریں۔
                             </p>
@@ -143,7 +143,7 @@ export function LivePage() {
                                                     </span>
                                                 </div>
 
-                                                <h2 className={`text-lg md:text-xl font-black text-gray-900 leading-snug mb-2 group-hover:text-red-600 transition-colors ${article.titleFont || 'font-serif'}`}>
+                                                <h2 className={`text-lg md:text-xl font-black text-gray-900 leading-[1.9] mb-2 group-hover:text-red-600 transition-colors ${article.titleFont || 'font-serif'}`}>
                                                     {article.title}
                                                 </h2>
 

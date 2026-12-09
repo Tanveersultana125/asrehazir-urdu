@@ -46,7 +46,7 @@ export function Footer() {
                 </div>
 
                 <div className="col-span-2 bg-gray-50 p-8 rounded-xl border border-gray-100">
-                    <h3 className="text-2xl font-black mb-6 uppercase tracking-tight text-gray-900">ہمارا ہندسہ</h3>
+                    <h3 className="text-2xl font-black mb-6 uppercase text-gray-900">ہمارا ہندسہ</h3>
                     <p className="text-gray-600 leading-relaxed mb-6 font-sans">
                         آپ ہمیں متعدد پلیٹ فارمز پر پا سکتے ہیں۔ فوری خبروں کے لیے ہماری ای میل یا فون نمبر کا استعمال کریں۔ ہمارا ڈیسک آپ کو تازہ ترین مصدقہ رپورٹیں پہنچانے کے لیے 24/7 متحرک ہے۔
                     </p>

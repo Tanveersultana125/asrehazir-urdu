@@ -33,7 +33,7 @@ export function IndiaNewsFeed({ items }: IndiaNewsFeedProps) {
                 </div>
 
                 {/* Title & Description */}
-                <h1 className="text-4xl md:text-5xl font-black text-secondary uppercase tracking-tight mb-4">
+                <h1 className="text-4xl md:text-5xl font-black text-secondary uppercase mb-4">
                     بھارت
                 </h1>
                 <p className="text-gray-600 font-sans text-base leading-relaxed max-w-3xl ml-auto">
@@ -81,7 +81,7 @@ export function IndiaNewsFeed({ items }: IndiaNewsFeedProps) {
                                         </span>
                                     )}
                                 </div>
-                                <h2 className="text-xl font-bold leading-tight text-secondary mb-3 group-hover:text-accent transition-colors line-clamp-2">
+                                <h2 className="text-xl font-bold leading-[1.9] text-secondary mb-3 group-hover:text-accent transition-colors line-clamp-2">
                                     {article.title}
                                 </h2>
                                 <p className="text-gray-600 font-sans text-sm leading-relaxed mb-3 line-clamp-3">

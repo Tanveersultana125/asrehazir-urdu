@@ -32,7 +32,7 @@ export function MiddleEastFeed({ featured, items }: MiddleEastFeedProps) {
                     <span className="text-accent">Middle East</span>
                 </div>
 
-                <h1 className="text-4xl md:text-5xl font-black text-secondary uppercase tracking-tight mb-4">
+                <h1 className="text-4xl md:text-5xl font-black text-secondary uppercase mb-4">
                     Middle East
                 </h1>
                 <p className="text-gray-600 font-sans text-base leading-relaxed max-w-3xl">
@@ -61,7 +61,7 @@ export function MiddleEastFeed({ featured, items }: MiddleEastFeedProps) {
 
                 {/* Content */}
                 <div className="flex flex-col gap-2">
-                    <h2 className="text-2xl md:text-3xl font-bold leading-tight text-secondary group-hover:text-accent transition-colors max-w-3xl">
+                    <h2 className="text-2xl md:text-3xl font-bold leading-[1.9] text-secondary group-hover:text-accent transition-colors max-w-3xl">
                         {featured.title}
                     </h2>
                     <p className="text-gray-600 font-sans text-sm md:text-base leading-relaxed max-w-4xl line-clamp-3">
@@ -107,7 +107,7 @@ export function MiddleEastFeed({ featured, items }: MiddleEastFeedProps) {
                         {/* RIGHT: Content */}
                         <div className="flex flex-col flex-1 py-1 h-full justify-between">
                             <div>
-                                <h3 className="text-lg font-bold leading-tight text-secondary mb-2 group-hover:text-accent transition-colors line-clamp-2">
+                                <h3 className="text-lg font-bold leading-[1.9] text-secondary mb-2 group-hover:text-accent transition-colors line-clamp-2">
                                     {article.title}
                                 </h3>
                                 <p className="text-gray-500 font-sans text-sm leading-relaxed line-clamp-2 mb-2">

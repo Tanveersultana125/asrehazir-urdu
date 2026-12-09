@@ -96,7 +96,7 @@ export function CategoryPage() {
                                     <span>/</span>
                                 </div>
                             )}
-                            <h1 className="text-3xl md:text-5xl font-black text-gray-900 tracking-tight">
+                            <h1 className="text-3xl md:text-5xl font-black text-gray-900">
                                 {displayTitle}
                             </h1>
                         </div>
