@@ -57,8 +57,8 @@ export function Sidebar({ offbeatItems = [], topStories = [] }: SidebarProps) {
                 </div>
             )}
 
-            {/* Remaining sidebar content — scrollable if taller than viewport */}
-            <div className="flex flex-col gap-8 max-h-[calc(100vh-100px)] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-200 scrollbar-track-transparent pr-0.5">
+            {/* Remaining sidebar content — flows with the page (no inner scroll box, nothing gets cut off) */}
+            <div className="flex flex-col gap-8">
 
                 {/* 1. OFFBEAT BLOCK */}
                 <div className="border border-gray-100 bg-white">
