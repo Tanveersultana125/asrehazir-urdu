@@ -6,7 +6,7 @@ import { Calendar, Share2, Facebook, Link2, ArrowLeft, Clock } from 'lucide-reac
 import type { NewsArticle } from '../hooks/useNews';
 import Toast from '../components/ui/Toast';
 import DOMPurify from 'dompurify';
-import SocialShare from '../components/SocialShare';
+import SocialShare, { WhatsAppChannelButton } from '../components/SocialShare';
 import { useMetaTags } from '../hooks/useMetaTags';
 
 const getCategoryPath = (category: string) => {
@@ -219,7 +219,7 @@ const ArticleDetail: React.FC = () => {
                 </h1>
 
                 {article.subHeadline && (
-                    <p className="text-xl md:text-3xl text-gray-600 font-serif not-italic mb-8 leading-relaxed border-r-4 border-primary pr-6 py-2">
+                    <p className="text-lg md:text-2xl text-gray-600 font-serif not-italic mb-8 !leading-[2.1] border-r-4 border-primary pr-6 py-2">
                         {article.subHeadline}
                     </p>
                 )}
@@ -263,6 +263,10 @@ const ArticleDetail: React.FC = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent pointer-events-none"></div>
                 </div>
 
+                {/* WhatsApp channel join, right under the image */}
+                <div className="mt-5 px-4 md:px-0 flex justify-center">
+                    <WhatsAppChannelButton />
+                </div>
             </div>
 
             {/* Content Body */}

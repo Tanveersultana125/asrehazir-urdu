@@ -66,18 +66,6 @@ const SocialShare: React.FC<SocialShareProps> = ({ url, title }) => {
                             <span className="hidden sm:inline">{share.name}</span>
                         </a>
                     ))}
-
-                    {/* WhatsApp Channel Join Button */}
-                    <a
-                        href={SOCIAL_LINKS.whatsapp}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex flex-row items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl font-bold text-sm hover:scale-105 transition-all shadow-lg shadow-primary/20 active:scale-95"
-                        title="ہمارے آفیشل واٹس ایپ چینل میں شامل ہوں"
-                    >
-                        <WhatsAppIcon size={20} />
-                        <span className="hidden sm:inline">ہمارے واٹس ایپ چینل میں شامل ہوں</span>
-                    </a>
                 </div>
             </div>
 
@@ -103,5 +91,20 @@ const SocialShare: React.FC<SocialShareProps> = ({ url, title }) => {
         </div>
     );
 };
+
+/** "Join Asre Hazir WhatsApp channel" button, shown under the article image. */
+export const WhatsAppChannelButton: React.FC = () => (
+    <a
+        href={SOCIAL_LINKS.whatsapp}
+        target="_blank"
+        rel="noreferrer"
+        dir="rtl"
+        className="flex w-full sm:w-auto sm:inline-flex flex-row items-center justify-center gap-2 sm:gap-3 bg-[#25D366] text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold text-sm sm:text-base whitespace-nowrap !leading-[2] hover:bg-[#1ebe5a] transition-colors shadow-md"
+        title="عصر حاضر واٹس ایپ چینل میں شامل ہوں"
+    >
+        <span className="shrink-0 flex"><WhatsAppIcon size={22} /></span>
+        <span>عصر حاضر واٹس ایپ چینل میں شامل ہوں</span>
+    </a>
+);
 
 export default SocialShare;
