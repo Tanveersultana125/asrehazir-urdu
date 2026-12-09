@@ -205,7 +205,7 @@
     }
 
     100% {
-      transform: translateX(-50%);
+      transform: translateX(-33.3333%);
     }
   }
 
@@ -215,7 +215,7 @@
     }
 
     100% {
-      transform: translateX(50%);
+      transform: translateX(33.3333%);
     }
   }
 
@@ -229,6 +229,14 @@
     animation: ticker-rtl 30s linear infinite;
     display: inline-flex;
     width: max-content;
+  }
+
+  /* Override global `* { max-width: 100% }` so ticker items don't get squashed and overlap */
+  .animate-ticker,
+  .animate-ticker *,
+  .animate-ticker-rtl,
+  .animate-ticker-rtl * {
+    max-width: none !important;
   }
 
 }

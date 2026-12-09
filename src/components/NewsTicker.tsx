@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Zap } from 'lucide-react';
 
@@ -12,20 +11,6 @@ interface NewsTickerProps {
 }
 
 export function NewsTicker({ items }: NewsTickerProps) {
-    const trackRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        const track = trackRef.current;
-        if (!track || items.length === 0) return;
-
-        const clone = track.cloneNode(true) as HTMLDivElement;
-        track.parentElement?.appendChild(clone);
-
-        return () => {
-            clone.remove();
-        };
-    }, [items]);
-
     if (!items || items.length === 0) return null;
 
     return (
