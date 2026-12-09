@@ -99,11 +99,11 @@ export const WhatsAppChannelButton: React.FC = () => (
         target="_blank"
         rel="noreferrer"
         dir="rtl"
-        className="flex w-full sm:w-auto sm:inline-flex flex-row items-center justify-center gap-2 sm:gap-3 bg-[#25D366] text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold text-sm sm:text-base whitespace-nowrap !leading-[2] hover:bg-[#1ebe5a] transition-colors shadow-md"
-        title="عصر حاضر واٹس ایپ چینل میں شامل ہوں"
+        className="flex w-full sm:w-auto sm:inline-flex flex-row items-center justify-center gap-2 sm:gap-3 bg-[#25D366] text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold text-sm sm:text-base text-center sm:whitespace-nowrap !leading-[2] hover:bg-[#1ebe5a] transition-colors shadow-md"
+        title="عصرحاضر کے واٹس اپ چینل میں شامل ہونے یہاں کلک کریں!"
     >
         <span className="shrink-0 flex"><WhatsAppIcon size={22} /></span>
-        <span>عصر حاضر واٹس ایپ چینل میں شامل ہوں</span>
+        <span>عصرحاضر کے واٹس اپ چینل میں شامل ہونے یہاں کلک کریں!</span>
     </a>
 );
 
