@@ -15,6 +15,7 @@ import UrduAdminDashboard from './pages/admin/UrduAdminDashboard';
 import UrduPostEditor from './pages/admin/UrduPostEditor';
 import AddNews from './pages/admin/AddNews';
 import ManageNews from './pages/admin/ManageNews';
+import LiveUpdatesAdmin from './pages/admin/LiveUpdatesAdmin';
 import AdsManagement from './pages/admin/AdsManagement';
 import ManageCategories from './pages/admin/ManageCategories';
 import ManageUsers from './pages/admin/ManageUsers';
@@ -74,6 +75,7 @@ function App() {
           <Route index element={<UrduAdminDashboard />} />
           <Route path="add-news" element={<AddNews />} />
           <Route path="manage" element={<ManageNews />} />
+          <Route path="live/:id" element={<LiveUpdatesAdmin />} />
           <Route path="ads" element={<AdsManagement />} />
           <Route path="editor" element={<UrduPostEditor />} />
           <Route path="editor/:id" element={<UrduPostEditor />} />

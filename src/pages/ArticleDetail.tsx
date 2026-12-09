@@ -6,6 +6,7 @@ import { Calendar, Share2, Facebook, Link2, ArrowLeft, Clock } from 'lucide-reac
 import type { NewsArticle } from '../hooks/useNews';
 import Toast from '../components/ui/Toast';
 import DOMPurify from 'dompurify';
+import LiveBlog from '../components/live/LiveBlog';
 import SocialShare, { WhatsAppChannelButton } from '../components/SocialShare';
 import { useMetaTags } from '../hooks/useMetaTags';
 
@@ -276,6 +277,9 @@ const ArticleDetail: React.FC = () => {
                         <div className="prose prose-lg max-w-none text-right">
                             {renderContentWithAds(article.content, article.contentFont || 'font-serif', article.postAdImageUrl, article.postAdLink)}
                         </div>
+
+                        {/* Live blog: timestamped updates with per-update sharing */}
+                        <LiveBlog articleId={article.id} articleTitle={article.title} isLive={!!(article.showInLive || article.isLive)} />
 
                         {/* Social Share Section (Dynamic) */}
                         <SocialShare url={window.location.href} title={article.title} />

@@ -2,13 +2,15 @@ import React, { useState } from 'react';
 import { db, storage } from '../../lib/firebase';
 import { doc, deleteDoc } from 'firebase/firestore';
 import { ref, deleteObject } from 'firebase/storage';
-import { Edit2, Trash2, Search, Filter, Calendar, User, ExternalLink, Copy, Check } from 'lucide-react';
+import { Radio, Edit2, Trash2, Search, Filter, Calendar, User, ExternalLink, Copy, Check } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useNews, type NewsArticle } from '../../hooks/useNews';
 import EditNewsModal from '../../components/admin/EditNewsModal';
 import ConfirmationModal from '../../components/admin/ConfirmationModal';
 import Toast from '../../components/ui/Toast';
 
 const ManageNews: React.FC = () => {
+    const navigate = useNavigate();
     const { news, loading, formatTime } = useNews('All', 100);
     const [searchTerm, setSearchTerm] = useState('');
     const [filterCategory, setFilterCategory] = useState('All');
@@ -175,6 +177,13 @@ const ManageNews: React.FC = () => {
                                                     title="لنک کاپی کریں"
                                                 >
                                                     {copiedId === item.id ? <Check size={18} /> : <Copy size={18} />}
+                                                </button>
+                                                <button
+                                                    onClick={() => navigate(`/admin/live/${item.id}`)}
+                                                    className={`p-3 rounded-xl transition-all shadow-sm ${(item.isLive || item.showInLive) ? 'bg-red-50 text-red-600' : 'bg-gray-50 text-gray-500 hover:text-red-600 hover:bg-red-50'}`}
+                                                    title="لائیو اپڈیٹس"
+                                                >
+                                                    <Radio size={18} />
                                                 </button>
                                                 <button
                                                     onClick={() => setEditingArticle(item)}
