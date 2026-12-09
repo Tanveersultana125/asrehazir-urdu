@@ -33,22 +33,22 @@ export function HeroSection({ leadStory, className = "" }: HeroSectionProps) {
             </div>
 
             {/* Content Container */}
-            <div className="flex flex-col gap-6 max-w-5xl px-2 text-right">
-                <div className="flex flex-row-reverse items-center gap-3">
+            <div className="flex flex-col gap-3 md:gap-4 max-w-4xl px-2 text-right">
+                <div className="flex flex-row items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shadow-[0_0_10px_rgba(170,121,45,0.5)]"></span>
-                    <span className="text-[14px] font-black text-primary uppercase tracking-widest">اہم خبر</span>
+                    <span className="text-[14px] font-black text-primary">اہم خبر</span>
                 </div>
-                <h1 className={`font-black text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-[2.4] py-2 text-gray-900 group-hover:text-primary transition-colors duration-400 ${leadStory.titleFont || 'font-serif'}`}>
+                <h1 className={`font-black text-xl sm:text-2xl md:text-3xl lg:text-4xl leading-[2.2] py-1 text-gray-900 group-hover:text-primary transition-colors duration-400 ${leadStory.titleFont || 'font-serif'}`}>
                     {leadStory.title}
                 </h1>
-                <p className={`text-lg md:text-2xl text-gray-500 leading-[2] line-clamp-2 mt-1 md:mt-2 opacity-80 font-medium ${leadStory.contentFont || 'font-sans'}`}>
+                <p className={`text-base md:text-lg text-gray-600 leading-[2.1] line-clamp-2 text-justify font-medium ${leadStory.contentFont || 'font-sans'}`}>
                     {leadStory.excerpt}
                 </p>
-                <div className="mt-2 flex flex-col sm:flex-row-reverse sm:items-center gap-2 sm:gap-5 text-[14px] text-gray-400 font-bold tracking-wide">
-                    <span className="flex flex-row-reverse items-center gap-2 hover:text-primary transition-colors">
+                <div className="mt-2 flex flex-row flex-wrap items-center gap-3 text-[13px] text-gray-400 font-bold">
+                    <span className="flex flex-row items-center gap-2 hover:text-primary transition-colors">
                         بذریعہ <span className="font-bold text-gray-900 border-b border-primary/30">ادارتی عملہ</span>
                     </span>
-                    <span className="hidden sm:block w-1 h-1 bg-gray-300 rounded-full"></span>
+                    <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
                     <span>{leadStory.time}</span>
                 </div>
             </div>
