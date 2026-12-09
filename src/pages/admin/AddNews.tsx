@@ -20,7 +20,7 @@ interface CategoryDoc {
 const FALLBACK_CATEGORIES: CategoryDoc[] = [
     { id: 'f1', name: 'عالمی خبریں', subCategories: ['خاص خبریں', 'مڈل ایسٹ', 'بین الاقوامی', 'سفارت کاری'], order: 1 },
     { id: 'f2', name: 'قومی خبریں', subCategories: ['خاص خبریں', 'جنوبی ہند', 'سیاست', 'گورننس', 'ریاستیں'], order: 2 },
-    { id: 'f3', name: 'حیدرآباد', subCategories: ['مقامی خبریں', 'جرائم', 'سیاست', 'تجارت', 'تقریبات'], order: 3 },
+    { id: 'f3', name: 'حیدرآباد', subCategories: ['مقامی خبریں', 'جرائم', 'سیاست', 'تجارت', 'پریس نوٹس'], order: 3 },
     { id: 'f4', name: 'تلنگانہ', subCategories: ['مقامی خبریں', 'سیاست', 'ترقی', 'زراعت'], order: 4 },
     { id: 'f5', name: 'آندھرا پردیش', subCategories: ['مقامی خبریں', 'سیاست', 'ترقی', 'تجارت'], order: 5 },
     { id: 'f6', name: 'فوٹو گیلری', subCategories: ['خاص خبریں', 'سیاست', 'کھیل', 'تفریح', 'تقریبات'], order: 6 },
