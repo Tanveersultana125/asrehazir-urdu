@@ -89,7 +89,7 @@ export function CategoryPage() {
 
                 {/* Main Content - 8 Columns */}
                 <div className="lg:col-span-8 flex flex-col">
-                    <div className="mb-8 border-b-2 border-primary pb-2 flex flex-col md:flex-row md:justify-between md:items-end gap-2">
+                    <div className="mb-8 border-b-2 border-primary pb-4 flex flex-col md:flex-row md:justify-between md:items-end gap-1 md:gap-4">
                         <div>
                             {subCategory && (
                                 <div className="flex items-center gap-2 text-[12px] font-sans font-bold text-gray-400 mb-1">
@@ -97,11 +97,11 @@ export function CategoryPage() {
                                     <span>/</span>
                                 </div>
                             )}
-                            <h1 className="text-3xl md:text-5xl font-black text-gray-900">
+                            <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-gray-900 !leading-[2.2] py-1">
                                 {displayTitle}
                             </h1>
                         </div>
-                        <span className="text-[12px] font-sans font-bold text-gray-500">
+                        <span className="text-sm font-bold text-gray-500 not-italic !leading-[2] md:pb-2">
                             عصر حاضر کی خصوصی کوریج
                         </span>
                     </div>
