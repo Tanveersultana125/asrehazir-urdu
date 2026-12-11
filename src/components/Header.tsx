@@ -175,19 +175,22 @@ export function Header() {
                             />
                         </Link>
 
-                        {/* Left side buttons (RTL = left side on screen) */}
-                        <div className="flex flex-row items-center gap-1 md:gap-4 ml-auto md:ml-0">
-                            <div className="hidden md:flex items-center gap-2 ml-4">
-                                <a href="https://asre-hazir-epaper.vercel.app?view=latest" target="_blank" rel="noreferrer" className="px-5 py-2 border-2 border-primary text-primary rounded-xl font-bold text-[14px] hover:bg-primary hover:text-white transition-all shadow-lg shadow-primary/10">ای پیپر</a>
-                                <a href="https://asrehazirenglish.vercel.app" target="_blank" rel="noreferrer" className="px-5 py-2 bg-zinc-900 text-white rounded-xl font-bold text-[14px] hover:bg-black transition-all shadow-xl shadow-zinc-900/10">English News</a>
-                            </div>
+                        {/* Start side (right in RTL): E-paper + English News */}
+                        <div className="hidden md:flex flex-row items-center gap-3 z-10">
+                            <a href="https://asre-hazir-epaper.vercel.app?view=latest" target="_blank" rel="noreferrer" className="inline-flex items-center justify-center h-10 min-w-[6.5rem] px-5 border-2 border-primary text-primary rounded-xl font-bold text-[14px] hover:bg-primary hover:text-white transition-all">ای پیپر</a>
+                            <a href="https://asrehazirenglish.vercel.app" target="_blank" rel="noreferrer" className="inline-flex items-center justify-center h-10 min-w-[6.5rem] px-5 border-2 border-zinc-900 bg-zinc-900 text-white rounded-xl font-bold text-[14px] leading-none hover:bg-black transition-all">English News</a>
+                        </div>
+
+                        {/* End side (left in RTL): Search + Admin */}
+                        <div className="flex flex-row items-center gap-2 md:gap-3 z-10">
                             <button
                                 onClick={() => setIsSearchOpen(true)}
-                                className="p-2 text-gray-500 hover:text-primary transition-all z-10"
+                                aria-label="تلاش"
+                                className="inline-flex items-center justify-center w-10 h-10 rounded-xl text-gray-500 hover:text-primary hover:bg-gray-50 transition-all"
                             >
                                 <Search size={22} className="w-5 h-5 md:w-[22px] md:h-[22px]" />
                             </button>
-                            <Link to="/login" className="hidden sm:block bg-gray-100 text-gray-900 px-6 py-2 text-[14px] font-bold rounded-full hover:bg-zinc-200 transition-all z-10">
+                            <Link to="/login" className="hidden sm:inline-flex items-center justify-center h-10 min-w-[6.5rem] px-5 border-2 border-gray-100 bg-gray-100 text-gray-900 text-[14px] font-bold rounded-xl hover:bg-zinc-200 hover:border-zinc-200 transition-all">
                                 ایڈمن
                             </Link>
                         </div>
@@ -207,14 +210,14 @@ export function Header() {
                     <ul className="flex flex-row flex-wrap items-center gap-x-0 gap-y-0 px-4">
                         {/* صفحہ اول (Home) */}
                         <li>
-                            <Link to="/" className={`whitespace-nowrap px-2 xl:px-3 py-2 text-[15px] lg:text-[17px] font-bold hover:text-primary transition-colors relative group ${location.pathname === '/' ? 'text-primary border-primary' : 'text-gray-700'}`}>
+                            <Link to="/" className={`inline-block whitespace-nowrap px-2 xl:px-3 py-2 text-[15px] lg:text-[17px] font-bold hover:text-primary transition-colors relative group ${location.pathname === '/' ? 'text-primary border-primary' : 'text-gray-700'}`}>
                                 صفحہ اول
                                 <span className={`absolute bottom-0 right-0 h-0.5 transition-all duration-300 bg-primary ${location.pathname === '/' ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
                             </Link>
                         </li>
                         {livePageEnabled && (
                             <li>
-                                <Link to="/live" className={`whitespace-nowrap px-2 xl:px-3 py-2 text-[15px] lg:text-[17px] font-bold hover:text-red-700 transition-colors relative group ${location.pathname === '/live' ? 'text-red-600' : 'text-red-500'}`}>
+                                <Link to="/live" className={`inline-block whitespace-nowrap px-2 xl:px-3 py-2 text-[15px] lg:text-[17px] font-bold hover:text-red-700 transition-colors relative group ${location.pathname === '/live' ? 'text-red-600' : 'text-red-500'}`}>
                                     <span className="flex flex-row-reverse items-center gap-1.5">
                                         <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-ping flex-shrink-0"></span>
                                         لائیو
@@ -264,7 +267,7 @@ export function Header() {
 
                         {/* Static Footer Links */}
                         <li>
-                            <Link to="/about-us" className="whitespace-nowrap px-2 xl:px-3 py-2 text-[15px] lg:text-[17px] font-bold text-gray-700 hover:text-primary transition-colors relative group">
+                            <Link to="/about-us" className="inline-block whitespace-nowrap px-2 xl:px-3 py-2 text-[15px] lg:text-[17px] font-bold text-gray-700 hover:text-primary transition-colors relative group">
                                 ہمارے بارے میں
                                 <span className="absolute bottom-0 right-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full bg-primary"></span>
                             </Link>
