@@ -160,7 +160,7 @@ const AddNews: React.FC = () => {
         setSendPush(false);
         localStorage.removeItem('asre-hazir-urdu-draft');
         setIsClearModalOpen(false);
-        setToast({ message: 'ڈرافٹ ختم کر دیا گیا', type: 'success' });
+        setToast({ message: 'Draft cleared successfully', type: 'success' });
     };
 
     const handleCategoryChange = (val: string) => {
@@ -220,7 +220,7 @@ const AddNews: React.FC = () => {
                     imageUrl = await uploadImage(image, 'urdu');
                 } catch (imgErr: any) {
                     console.error("Storage error:", imgErr);
-                    setToast({ message: `تصویر اپ لوڈ کرنے میں دشواری: ${imgErr.message || 'نامعلوم غلطی'}\nخبر بغیر تصویر کے شائع کی جا رہی ہے۔`, type: 'error' });
+                    setToast({ message: `Image upload failed: ${imgErr.message || 'Unknown error'}\nPublishing the article without an image.`, type: 'error' });
                 }
             }
 
@@ -290,7 +290,7 @@ const AddNews: React.FC = () => {
             });
         } catch (error) {
             console.error('Error adding document: ', error);
-            setToast({ message: 'نشریات ناکام ہو گئیں۔ براہ کرم انٹرنیٹ کنکشن چیک کریں۔', type: 'error' });
+            setToast({ message: 'Broadcast failed. Please check your internet connection.', type: 'error' });
         } finally {
             setLoading(false);
         }
@@ -302,23 +302,23 @@ const AddNews: React.FC = () => {
 
     if (catsLoading) {
         return (
-            <div className="flex items-center justify-center min-h-[400px] gap-3 text-gray-400" dir="rtl">
+            <div className="flex items-center justify-center min-h-[400px] gap-3 text-gray-400" dir="ltr">
                 <Loader size={20} className="animate-spin text-primary" />
-                <span className="font-bold text-sm">زمرے لوڈ ہو رہے ہیں...</span>
+                <span className="font-bold text-sm">Loading categories...</span>
             </div>
         );
     }
 
     return (
-        <div className="max-w-6xl mx-auto pb-20 px-4 text-right">
+        <div className="max-w-6xl mx-auto pb-20 px-4 text-left" dir="ltr">
             {/* Success Notification */}
             {successMessage && (
-                <div className="fixed top-24 left-4 z-[100] animate-in slide-in-from-left duration-500">
-                    <div className="bg-green-600 text-white px-10 py-5 rounded-2xl shadow-2xl flex flex-row-reverse items-center gap-5">
+                <div className="fixed top-24 right-4 z-[100] animate-in slide-in-from-right duration-500">
+                    <div className="bg-green-600 text-white px-10 py-5 rounded-2xl shadow-2xl flex items-center gap-5">
                         <CheckCircle2 size={28} />
-                        <div className="text-right">
-                            <p className="font-bold text-sm tracking-widest">کامیاب نشریات</p>
-                            <p className="text-lg font-medium opacity-90 text-nowrap">آپ کی خبر پورٹل پر لائیو ہو چکی ہے۔</p>
+                        <div className="text-left">
+                            <p className="font-bold text-sm tracking-widest">Broadcast Success</p>
+                            <p className="text-lg font-medium opacity-90 text-nowrap">Your article is now live on the portal.</p>
                         </div>
                     </div>
                 </div>
@@ -330,22 +330,22 @@ const AddNews: React.FC = () => {
 
                         {/* News Desk Header */}
                         <div className="bg-zinc-900 p-8 md:p-12 text-white relative overflow-hidden">
-                            <div className="absolute top-0 left-0 w-64 h-64 bg-primary/10 rounded-full -ml-32 -mt-32 blur-3xl"></div>
-                            <div className="relative z-10 flex flex-col md:flex-row-reverse md:items-end justify-between gap-6">
+                            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+                            <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
                                 <div>
-                                    <div className="flex flex-row-reverse items-center gap-2 mb-3">
+                                    <div className="flex items-center gap-2 mb-3">
                                         <Sparkles className="text-primary" size={20} />
-                                        <span className="text-[12px] font-bold text-primary uppercase tracking-widest">لائیو نیوز روم انجن</span>
+                                        <span className="text-[12px] font-bold text-primary uppercase tracking-widest">Live Newsroom Engine</span>
                                     </div>
-                                    <h1 className="text-4xl md:text-6xl font-serif font-black tracking-tight leading-none">نیوز ڈیسک</h1>
+                                    <h1 className="text-4xl md:text-6xl font-serif font-black tracking-tight leading-none">Broadcast Desk</h1>
                                 </div>
-                                <div className="flex flex-row-reverse flex-wrap gap-3">
+                                <div className="flex flex-wrap gap-3">
                                     <button
                                         type="button"
                                         onClick={handleClearDraftClick}
-                                        className="flex flex-row-reverse items-center gap-2 bg-zinc-800 text-zinc-500 hover:text-white px-8 py-4 rounded-xl font-bold text-sm transition-all"
+                                        className="flex items-center gap-2 bg-zinc-800 text-zinc-500 hover:text-white px-8 py-4 rounded-xl font-bold text-sm transition-all"
                                     >
-                                        <Trash2 size={18} /> نیوز ڈیسک ری سیٹ
+                                        <Trash2 size={18} /> Reset Desk
                                     </button>
                                 </div>
                             </div>
@@ -355,14 +355,15 @@ const AddNews: React.FC = () => {
                             {/* Headline */}
                             <div className="space-y-4">
                                 <label className="flex items-center gap-2 text-[12px] font-black uppercase tracking-[0.2em] text-gray-400">
-                                    <Type className="w-3.5 h-3.5 text-primary" /> مضمون کی سرخی
+                                    <Type className="w-3.5 h-3.5 text-primary" /> Article Headline
                                 </label>
                                 <input
                                     type="text"
                                     value={title}
                                     onChange={(e) => setTitle(e.target.value)}
-                                    className="w-full text-3xl md:text-5xl font-black border-b-2 border-gray-100 bg-transparent py-4 focus:border-primary outline-none transition-all"
-                                    placeholder="سرخی درج کریں..."
+                                    dir="rtl"
+                                    className="w-full text-3xl md:text-5xl font-black border-b-2 border-gray-100 bg-transparent py-4 focus:border-primary outline-none transition-all text-right"
+                                    placeholder="Enter headline..."
                                     required
                                 />
                             </div>
@@ -370,14 +371,15 @@ const AddNews: React.FC = () => {
                             {/* Sub-Headline */}
                             <div className="space-y-4">
                                 <label className="flex items-center gap-2 text-[12px] font-black uppercase tracking-[0.2em] text-gray-400">
-                                    <List className="w-3.5 h-3.5 text-primary" /> ذیلی سرخی (Sub-Headline)
+                                    <List className="w-3.5 h-3.5 text-primary" /> Sub-Headline
                                 </label>
                                 <input
                                     type="text"
                                     value={subHeadline}
                                     onChange={(e) => setSubHeadline(e.target.value)}
-                                    className="w-full text-xl md:text-2xl font-bold border-b border-gray-100 bg-transparent py-2 focus:border-primary outline-none transition-all text-gray-600"
-                                    placeholder="ذیلی سرخی درج کریں..."
+                                    dir="rtl"
+                                    className="w-full text-xl md:text-2xl font-bold border-b border-gray-100 bg-transparent py-2 focus:border-primary outline-none transition-all text-gray-600 text-right"
+                                    placeholder="Enter sub-headline..."
                                 />
                             </div>
 
@@ -385,23 +387,24 @@ const AddNews: React.FC = () => {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-zinc-50 p-8 rounded-3xl border border-gray-100">
                                 <div className="space-y-4">
                                     <label className="flex items-center gap-2 text-[12px] font-black uppercase tracking-[0.2em] text-gray-400">
-                                        <Hash className="w-3.5 h-3.5 text-primary" /> ہیش ٹیگز (کامہ سے الگ کریں)
+                                        <Hash className="w-3.5 h-3.5 text-primary" /> Hashtags (comma separated)
                                     </label>
                                     <input
                                         type="text"
                                         value={hashtags}
                                         onChange={(e) => setHashtags(e.target.value)}
-                                        className="w-full p-4 rounded-xl border border-gray-100 bg-white focus:ring-4 focus:ring-primary/10 outline-none transition-all font-bold text-xs h-14"
+                                        dir="rtl"
+                                        className="w-full p-4 rounded-xl border border-gray-100 bg-white focus:ring-4 focus:ring-primary/10 outline-none transition-all font-bold text-xs h-14 text-right"
                                         placeholder="#politics, #hyderabad..."
                                     />
                                 </div>
                                 <div className="space-y-4 flex flex-col justify-center">
-                                    <label className="flex flex-row-reverse items-center gap-2 text-[12px] font-black uppercase tracking-[0.2em] text-gray-400 mb-2">
-                                        <Activity className="w-3.5 h-3.5 text-primary" /> نشریاتی اختیارات
+                                    <label className="flex items-center gap-2 text-[12px] font-black uppercase tracking-[0.2em] text-gray-400 mb-2">
+                                        <Activity className="w-3.5 h-3.5 text-primary" /> Broadcast Options
                                     </label>
                                     <div className="flex flex-col gap-3">
-                                        <div className="flex items-center justify-end gap-4 p-4 bg-white rounded-xl border border-gray-100 h-14">
-                                            <span className="font-bold text-sm text-gray-600">اسے لائیو نیوز کے طور پر دکھائیں</span>
+                                        <div className="flex items-center justify-between gap-4 p-4 bg-white rounded-xl border border-gray-100 h-14">
+                                            <span className="font-bold text-sm text-gray-600">Show as Live News</span>
                                             <input
                                                 type="checkbox"
                                                 checked={showInLive}
@@ -409,8 +412,8 @@ const AddNews: React.FC = () => {
                                                 className="w-6 h-6 accent-primary cursor-pointer"
                                             />
                                         </div>
-                                        <div className="flex items-center justify-end gap-4 p-4 bg-white rounded-xl border border-gray-100 h-14">
-                                            <span className="font-bold text-sm text-gray-600 italic">پش نوٹیفکیشن بھیجیں</span>
+                                        <div className="flex items-center justify-between gap-4 p-4 bg-white rounded-xl border border-gray-100 h-14">
+                                            <span className="font-bold text-sm text-gray-600 italic">Send Push Notification</span>
                                             <input
                                                 type="checkbox"
                                                 checked={sendPush}
@@ -426,13 +429,13 @@ const AddNews: React.FC = () => {
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                                 {/* Section Selection */}
                                 <div className="space-y-4">
-                                    <label className="flex flex-row-reverse items-center gap-2 text-sm font-bold text-gray-400">
-                                        <Sparkles className="w-4 h-4 text-primary" /> پیج سیکشن
+                                    <label className="flex items-center gap-2 text-sm font-bold text-gray-400">
+                                        <Sparkles className="w-4 h-4 text-primary" /> Page Section
                                     </label>
                                     <select
                                         value={section}
                                         onChange={(e) => setSection(e.target.value)}
-                                        className="w-full px-5 py-3 rounded-2xl border border-gray-100 bg-gray-50 focus:ring-4 focus:ring-primary/10 outline-none transition-all font-bold text-lg min-h-[3.5rem] text-right"
+                                        className="w-full px-5 py-3 rounded-2xl border border-gray-100 bg-gray-50 focus:ring-4 focus:ring-primary/10 outline-none transition-all font-bold text-lg min-h-[3.5rem] text-right" dir="rtl"
                                     >
                                         {SECTIONS.map(s => <option key={s} value={s}>{s}</option>)}
                                     </select>
@@ -440,13 +443,13 @@ const AddNews: React.FC = () => {
 
                                 {/* Category Selection */}
                                 <div className="space-y-4">
-                                    <label className="flex flex-row-reverse items-center gap-2 text-sm font-bold text-gray-400">
-                                        <Tag className="w-4 h-4 text-primary" /> خبر کا زمرہ
+                                    <label className="flex items-center gap-2 text-sm font-bold text-gray-400">
+                                        <Tag className="w-4 h-4 text-primary" /> News Category
                                     </label>
                                     <select
                                         value={category}
                                         onChange={(e) => handleCategoryChange(e.target.value)}
-                                        className="w-full px-5 py-3 rounded-2xl border border-gray-100 bg-gray-50 focus:ring-4 focus:ring-primary/10 outline-none transition-all font-bold text-lg min-h-[3.5rem] text-right"
+                                        className="w-full px-5 py-3 rounded-2xl border border-gray-100 bg-gray-50 focus:ring-4 focus:ring-primary/10 outline-none transition-all font-bold text-lg min-h-[3.5rem] text-right" dir="rtl"
                                     >
                                         {categories.map(cat => (
                                             <option key={cat.name} value={cat.name}>{cat.name}</option>
@@ -457,13 +460,13 @@ const AddNews: React.FC = () => {
 
                                 {/* Subcategory Selection */}
                                 <div className="space-y-4">
-                                    <label className="flex flex-row-reverse items-center gap-2 text-sm font-bold text-gray-400">
-                                        <Layout className="w-4 h-4 text-primary" /> ذیلی زمرہ
+                                    <label className="flex items-center gap-2 text-sm font-bold text-gray-400">
+                                        <Layout className="w-4 h-4 text-primary" /> Subcategory
                                     </label>
                                     <select
                                         value={subCategory}
                                         onChange={(e) => setSubCategory(e.target.value)}
-                                        className="w-full px-5 py-3 rounded-2xl border border-gray-100 bg-gray-50 focus:ring-4 focus:ring-primary/10 outline-none transition-all font-bold text-lg min-h-[3.5rem] text-right"
+                                        className="w-full px-5 py-3 rounded-2xl border border-gray-100 bg-gray-50 focus:ring-4 focus:ring-primary/10 outline-none transition-all font-bold text-lg min-h-[3.5rem] text-right" dir="rtl"
                                     >
                                         {currentSubCategories.length > 0 ? (
                                             currentSubCategories.map(sub => (
@@ -480,8 +483,8 @@ const AddNews: React.FC = () => {
                             {/* Video URL (Conditional) */}
                             {category === 'ویڈیوز' && (
                                 <div className="space-y-4 animate-in slide-in-from-top duration-500">
-                                    <label className="flex flex-row-reverse items-center gap-2 text-sm font-bold text-gray-400">
-                                        <Tag className="w-4 h-4 text-primary" /> بیرونی ویڈیو لنک (Twitter/YT/FB/Insta)
+                                    <label className="flex items-center gap-2 text-sm font-bold text-gray-400">
+                                        <Tag className="w-4 h-4 text-primary" /> External Video Link (Twitter/YT/FB/Insta)
                                     </label>
                                     <input
                                         type="url"
@@ -498,7 +501,7 @@ const AddNews: React.FC = () => {
                             {/* Body */}
                             <div className="space-y-4">
                                 <label className="flex items-center gap-2 text-[12px] font-black uppercase tracking-[0.2em] text-gray-400">
-                                    <FileText className="w-3.5 h-3.5 text-primary" /> کہانی کی تفصیل
+                                    <FileText className="w-3.5 h-3.5 text-primary" /> Story Details
                                 </label>
                                 <div className="quill-wrapper ql-rtl font-noto-urdu" dir="rtl">
                                     <ReactQuill
@@ -514,7 +517,7 @@ const AddNews: React.FC = () => {
                                             ],
                                         }}
                                         className="bg-gray-50 rounded-3xl overflow-hidden border border-gray-100"
-                                        placeholder="تفصیل یہاں لکھیں..."
+                                        placeholder="Write the story details here..."
                                     />
                                 </div>
                             </div>
@@ -527,22 +530,22 @@ const AddNews: React.FC = () => {
                                         onClick={fetchMediaLibrary}
                                         className="text-primary font-bold hover:underline flex items-center gap-2"
                                     >
-                                        <List size={16} /> میڈیا لائبریری سے منتخب کریں
+                                        <List size={16} /> Choose from Media Library
                                     </button>
-                                    <label className="flex flex-row-reverse items-center gap-2 text-sm font-bold text-gray-400">
-                                        <ImageIcon className="w-4 h-4 text-primary" /> خبر کی تصویر
+                                    <label className="flex items-center gap-2 text-sm font-bold text-gray-400">
+                                        <ImageIcon className="w-4 h-4 text-primary" /> News Image
                                     </label>
                                 </div>
                                 <div className={`relative border-2 border-dashed rounded-[2rem] p-6 transition-all duration-500 ${imagePreview || existingImageUrl ? 'border-primary bg-primary/5' : 'border-gray-200 hover:border-primary'}`}>
                                     {imagePreview || existingImageUrl ? (
                                         <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-gray-50">
                                             <img src={imagePreview || existingImageUrl || ''} alt="Preview" className="w-full h-auto max-h-[500px] object-contain mx-auto block" />
-                                            <button type="button" onClick={() => { setImage(null); setImagePreview(null); setExistingImageUrl(null); }} className="absolute top-4 left-4 bg-black/80 backdrop-blur-md text-white px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest">تصویر تبدیل کریں</button>
+                                            <button type="button" onClick={() => { setImage(null); setImagePreview(null); setExistingImageUrl(null); }} className="absolute top-4 right-4 bg-black/80 backdrop-blur-md text-white px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest">Change Image</button>
                                         </div>
                                     ) : (
                                         <label className="flex flex-col items-center justify-center min-h-[16rem] cursor-pointer">
                                             <ImageIcon className="w-16 h-16 text-gray-300 mb-4" />
-                                            <span className="text-gray-900 font-bold text-lg">خبر کے لیے تصویر منتخب کریں</span>
+                                            <span className="text-gray-900 font-bold text-lg">Select News Photo</span>
                                             <input type="file" onChange={handleImageChange} className="hidden" accept="image/*" />
                                         </label>
                                     )}
@@ -551,39 +554,39 @@ const AddNews: React.FC = () => {
 
                             {/* Post Specific Ad */}
                             <div className="space-y-6 bg-zinc-50 p-8 rounded-[2.5rem] border border-zinc-200">
-                                <div className="flex flex-row-reverse items-center gap-3 mb-2">
+                                <div className="flex items-center gap-3 mb-2">
                                     <Sparkles className="text-primary" size={18} />
-                                    <h3 className="text-sm font-black uppercase tracking-widest text-zinc-900">مخصوص اشتہار (اختیاری)</h3>
+                                    <h3 className="text-sm font-black uppercase tracking-widest text-zinc-900">Post Specific Advertisement (Optional)</h3>
                                 </div>
-                                <p className="text-xs text-zinc-500 font-medium">اگر یہاں اشتہار لگایا جاتا ہے، تو وہ اس مخصوص خبر میں عام اشتہار کی جگہ نظر آئے گا۔</p>
+                                <p className="text-xs text-zinc-500 font-medium">If set, this ad will appear inside this specific news post instead of the generic one.</p>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                     <div className="space-y-4">
-                                        <div className="flex flex-row-reverse justify-between items-center mb-2">
+                                        <div className="flex justify-between items-center mb-2">
                                             <button
                                                 type="button"
                                                 onClick={async () => {
                                                     await fetchMediaLibrary();
                                                     setIsPostAdMediaOpen(true);
                                                 }}
-                                                className="text-primary font-bold hover:underline flex flex-row-reverse items-center gap-2 text-xs"
+                                                className="text-primary font-bold hover:underline flex items-center gap-2 text-xs"
                                             >
-                                                <List size={14} /> لائبریری سے
+                                                <List size={14} /> From Library
                                             </button>
-                                            <label className="flex flex-row-reverse items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">
-                                                اشتہار کی تصویر
+                                            <label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">
+                                                Ad Image
                                             </label>
                                         </div>
                                         <div className={`relative border-2 border-dashed rounded-3xl p-4 transition-all duration-500 ${postAdImagePreview || existingPostAdUrl ? 'border-primary bg-primary/5' : 'border-gray-200 hover:border-primary'}`}>
                                             {postAdImagePreview || existingPostAdUrl ? (
                                                 <div className="relative aspect-video rounded-xl overflow-hidden shadow-lg bg-white">
                                                     <img src={postAdImagePreview || existingPostAdUrl || ''} alt="Ad Preview" className="w-full h-full object-contain" />
-                                                    <button type="button" onClick={() => { setPostAdImage(null); setPostAdImagePreview(null); setExistingPostAdUrl(null); }} className="absolute top-2 left-2 bg-black/80 backdrop-blur-md text-white px-3 py-1.5 rounded-lg text-[9px] font-black uppercase">تبدیل کریں</button>
+                                                    <button type="button" onClick={() => { setPostAdImage(null); setPostAdImagePreview(null); setExistingPostAdUrl(null); }} className="absolute top-2 right-2 bg-black/80 backdrop-blur-md text-white px-3 py-1.5 rounded-lg text-[9px] font-black uppercase">Change</button>
                                                 </div>
                                             ) : (
                                                 <label className="flex flex-col items-center justify-center min-h-[10rem] cursor-pointer">
                                                     <ImageIcon className="w-8 h-8 text-gray-300 mb-2" />
-                                                    <span className="text-gray-900 font-bold text-xs text-center">اشتہار اپ لوڈ کریں<br /><span className="text-[10px] font-medium text-gray-400">تجویز کردہ: 728x90 یا اس کے قریب</span></span>
+                                                    <span className="text-gray-900 font-bold text-xs text-center">Upload Post Ad<br /><span className="text-[10px] font-medium text-gray-400">Recommended: 728x90 or similar</span></span>
                                                     <input type="file" onChange={handlePostAdImageChange} className="hidden" accept="image/*" />
                                                 </label>
                                             )}
@@ -591,8 +594,8 @@ const AddNews: React.FC = () => {
                                     </div>
 
                                     <div className="space-y-4">
-                                        <label className="flex flex-row-reverse items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">
-                                            اشتہار کا لنک (URL)
+                                        <label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">
+                                            Ad Link (URL)
                                         </label>
                                         <textarea
                                             value={postAdLink}
@@ -609,17 +612,17 @@ const AddNews: React.FC = () => {
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full group bg-primary hover:bg-black text-white font-black py-8 rounded-[2rem] transition-all duration-500 shadow-2xl shadow-primary/30 flex flex-row-reverse items-center justify-center gap-5 active:scale-95"
+                                className="w-full group bg-primary hover:bg-black text-white font-black py-8 rounded-[2rem] transition-all duration-500 shadow-2xl shadow-primary/30 flex items-center justify-center gap-5 active:scale-95"
                             >
                                 {loading ? (
                                     <>
                                         <div className="w-8 h-8 border-4 border-white/30 border-t-white rounded-full animate-spin"></div>
-                                        <span className="text-lg font-bold">نشریات جاری ہیں...</span>
+                                        <span className="text-lg font-bold">Broadcasting...</span>
                                     </>
                                 ) : (
                                     <>
-                                        <span className="text-2xl font-black">خبر شائع کریں</span>
-                                        <Send size={24} className="group-hover:-translate-x-2 transition-transform rotate-180" />
+                                        <span className="text-2xl font-black">Publish Article</span>
+                                        <Send size={24} className="group-hover:translate-x-2 transition-transform" />
                                     </>
                                 )}
                             </button>
@@ -667,11 +670,11 @@ const AddNews: React.FC = () => {
                                 padding: '12px 20px', background: '#18181b', color: '#fff',
                                 flexShrink: 0, borderBottom: '1px solid rgba(255,255,255,0.08)',
                             }}
-                            dir="rtl"
+                            dir="ltr"
                         >
                             <div>
-                                <p style={{ fontSize: 10, fontWeight: 900, letterSpacing: '0.2em', color: '#a1a1aa', margin: '0 0 2px' }}>ایڈمن پینل</p>
-                                <h2 style={{ fontSize: 18, fontWeight: 900, margin: 0 }}>میڈیا لائبریری</h2>
+                                <p style={{ fontSize: 10, fontWeight: 900, letterSpacing: '0.2em', color: '#a1a1aa', margin: '0 0 2px' }}>Admin Panel</p>
+                                <h2 style={{ fontSize: 18, fontWeight: 900, margin: 0 }}>Media Library</h2>
                             </div>
                             <button
                                 onClick={() => setIsMediaLibraryOpen(false)}
@@ -682,7 +685,7 @@ const AddNews: React.FC = () => {
                                     fontSize: 12, fontWeight: 900, cursor: 'pointer',
                                 }}
                             >
-                                <X size={15} /> بند
+                                <X size={15} /> Close
                             </button>
                         </div>
 
@@ -690,7 +693,7 @@ const AddNews: React.FC = () => {
                         {mediaLibrary.length > 0 && (
                             <div style={{ padding: '6px 16px', background: '#f9fafb', borderBottom: '1px solid #f3f4f6', flexShrink: 0 }}>
                                 <p style={{ fontSize: 10, fontWeight: 700, color: '#9ca3af', letterSpacing: '0.15em', margin: 0, textTransform: 'uppercase' }}>
-                                    {mediaLibrary.length} تصاویر — چنیں
+                                    {mediaLibrary.length} images — tap to select
                                 </p>
                             </div>
                         )}
@@ -715,8 +718,8 @@ const AddNews: React.FC = () => {
                             {mediaLibrary.length === 0 ? (
                                 <div style={{ gridColumn: '1 / -1', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '60px 0' }}>
                                     <ImageIcon size={48} style={{ color: '#d1d5db', marginBottom: 12 }} />
-                                    <p style={{ fontWeight: 700, color: '#9ca3af', fontSize: 14, margin: 0 }}>کوئی تصویر نہیں ملی</p>
-                                    <p style={{ fontSize: 11, color: '#d1d5db', marginTop: 6 }}>پہلے کسی خبر کے ساتھ تصویر لگائیں</p>
+                                    <p style={{ fontWeight: 700, color: '#9ca3af', fontSize: 14, margin: 0 }}>No images yet</p>
+                                    <p style={{ fontSize: 11, color: '#d1d5db', marginTop: 6 }}>Upload an image with a news article first</p>
                                 </div>
                             ) : mediaLibrary.map((url, i) => (
                                 <div
@@ -765,10 +768,10 @@ const AddNews: React.FC = () => {
                 isOpen={isClearModalOpen}
                 onClose={() => setIsClearModalOpen(false)}
                 onConfirm={confirmClearDraft}
-                title="مواد صاف کریں"
-                message="کیا آپ واقعی تمام فیلڈز خالی کرنا چاہتے ہیں؟ آپ کا موجودہ ڈرافٹ ختم ہو جائے گا۔"
-                confirmText="سب صاف کریں"
-                cancelText="منسوخ کریں"
+                title="Reset Content"
+                message="Are you sure you want to clear all fields? Your current draft will be lost."
+                confirmText="Reset Everything"
+                cancelText="Cancel"
                 isLoading={false}
             />
 

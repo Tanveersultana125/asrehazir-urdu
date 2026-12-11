@@ -56,7 +56,7 @@ const ManageCategories: React.FC = () => {
             (error) => {
                 console.error('Categories listener error:', error);
                 setLoading(false);
-                setToast({ message: 'زمرے لوڈ نہیں ہو سکے۔ Firestore رولز چیک کریں۔', type: 'error' });
+                setToast({ message: 'Could not load categories. Check Firestore rules.', type: 'error' });
             }
         );
         return () => unsub();
@@ -69,9 +69,9 @@ const ManageCategories: React.FC = () => {
                 const id = 'urdu-cat-' + cat.order + '-' + Date.now();
                 await setDoc(doc(db, COLLECTION, id), cat);
             }
-            setToast({ message: 'تمام ڈیفالٹ زمرے کامیابی سے شامل ہو گئے!', type: 'success' });
+            setToast({ message: 'Default categories seeded successfully!', type: 'success' });
         } catch (e) {
-            setToast({ message: 'زمرے شامل کرنے میں ناکامی۔', type: 'error' });
+            setToast({ message: 'Failed to seed categories.', type: 'error' });
         } finally {
             setSeeding(false);
         }
@@ -98,9 +98,9 @@ const ManageCategories: React.FC = () => {
             setNewCatName('');
             setNewSubList([]);
             setNewSubInput('');
-            setToast({ message: `"${newCatName}" زمرہ کامیابی سے بنا!`, type: 'success' });
+            setToast({ message: `Category "${newCatName}" created!`, type: 'success' });
         } catch {
-            setToast({ message: 'زمرہ بنانے میں ناکامی۔', type: 'error' });
+            setToast({ message: 'Failed to create category.', type: 'error' });
         } finally {
             setSaving(false);
         }
@@ -109,9 +109,9 @@ const ManageCategories: React.FC = () => {
     const handleDeleteCategory = async (id: string, name: string) => {
         try {
             await deleteDoc(doc(db, COLLECTION, id));
-            setToast({ message: `"${name}" حذف ہو گیا۔`, type: 'success' });
+            setToast({ message: `"${name}" deleted.`, type: 'success' });
         } catch {
-            setToast({ message: 'حذف کرنے میں ناکامی۔', type: 'error' });
+            setToast({ message: 'Failed to delete category.', type: 'error' });
         }
     };
 
@@ -125,9 +125,9 @@ const ManageCategories: React.FC = () => {
             });
             setSubInputFor('');
             setAddingSubFor(null);
-            setToast({ message: `ذیلی زمرہ "${val}" شامل ہو گیا!`, type: 'success' });
+            setToast({ message: `Sub-category "${val}" added to ${cat.name}!`, type: 'success' });
         } catch {
-            setToast({ message: 'ذیلی زمرہ شامل کرنے میں ناکامی۔', type: 'error' });
+            setToast({ message: 'Failed to add sub-category.', type: 'error' });
         }
     };
 
@@ -137,28 +137,28 @@ const ManageCategories: React.FC = () => {
                 ...cat,
                 subCategories: cat.subCategories.filter(s => s !== sub),
             });
-            setToast({ message: `ذیلی زمرہ "${sub}" ہٹا دیا گیا۔`, type: 'success' });
+            setToast({ message: `Sub-category "${sub}" removed.`, type: 'success' });
         } catch {
-            setToast({ message: 'ذیلی زمرہ ہٹانے میں ناکامی۔', type: 'error' });
+            setToast({ message: 'Failed to remove sub-category.', type: 'error' });
         }
     };
 
     return (
-        <div className="max-w-5xl mx-auto pb-20 space-y-10" dir="rtl">
+        <div className="max-w-5xl mx-auto pb-20 space-y-10">
 
             {/* Header */}
             <div className="bg-zinc-900 text-white p-8 rounded-[2rem] relative overflow-hidden">
-                <div className="absolute -top-12 -left-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl" />
-                <div className="relative z-10 flex flex-col md:flex-row-reverse md:items-center justify-between gap-6">
-                    <div className="text-right">
-                        <div className="flex flex-row-reverse items-center gap-2 mb-2">
+                <div className="absolute -top-12 -right-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl" />
+                <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div>
+                        <div className="flex items-center gap-2 mb-2">
                             <FolderOpen className="text-primary" size={18} />
-                            <span className="text-[12px] font-bold text-primary">زمرہ منیجر</span>
+                            <span className="text-[12px] font-bold text-primary">Category Manager</span>
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black font-serif tracking-tight">
-                            زمرے کا انتظام
+                            Manage Categories
                         </h1>
-                        <p className="text-gray-400 text-sm mt-1">خبروں کے زمرے اور ذیلی زمرے شامل، ہٹائیں، اور ترتیب دیں۔</p>
+                        <p className="text-gray-400 text-sm mt-1">Add, remove, and organise news categories and sub-categories.</p>
                     </div>
                     {/* Always visible — no loading condition */}
                     <button
@@ -167,9 +167,9 @@ const ManageCategories: React.FC = () => {
                         className="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-bold text-sm hover:bg-primary/90 transition-all whitespace-nowrap disabled:opacity-60"
                     >
                         {seeding ? (
-                            <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> شامل ہو رہا ہے...</>
+                            <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Seeding...</>
                         ) : (
-                            '⚡ ڈیفالٹ زمرے لوڈ کریں'
+                            '⚡ Load Default Categories'
                         )}
                     </button>
                 </div>
@@ -177,24 +177,24 @@ const ManageCategories: React.FC = () => {
 
             {/* Loading */}
             {loading && (
-                <div className="text-center py-20 text-gray-400 font-bold">زمرے لوڈ ہو رہے ہیں...</div>
+                <div className="text-center py-20 text-gray-400 font-bold">Loading categories...</div>
             )}
 
             {/* Empty State */}
             {!loading && categories.length === 0 && (
                 <div className="text-center py-16 bg-gray-50 rounded-[2rem] border-2 border-dashed border-gray-200">
                     <AlertTriangle size={40} className="mx-auto text-yellow-400 mb-4" />
-                    <h3 className="text-xl font-black text-gray-700 mb-2">ابھی کوئی زمرہ نہیں</h3>
-                    <p className="text-sm text-gray-400 mb-6">نیچے بٹن کلک کر کے فوری ڈیفالٹ زمرے شامل کریں۔</p>
+                    <h3 className="text-xl font-black text-gray-700 mb-2">No Categories Yet</h3>
+                    <p className="text-sm text-gray-400 mb-6">Click the button below to load default categories instantly.</p>
                     <button
                         onClick={seedDefaults}
                         disabled={seeding}
                         className="inline-flex items-center gap-2 bg-primary text-white px-8 py-3.5 rounded-xl font-bold text-sm hover:bg-primary/90 transition-all disabled:opacity-60"
                     >
                         {seeding ? (
-                            <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> شامل ہو رہا ہے...</>
+                            <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Seeding...</>
                         ) : (
-                            '⚡ ڈیفالٹ زمرے لوڈ کریں'
+                            '⚡ Load Default Categories'
                         )}
                     </button>
                 </div>
@@ -204,24 +204,25 @@ const ManageCategories: React.FC = () => {
             {!loading && categories.length > 0 && (
                 <div className="space-y-5">
                     <h2 className="text-xs font-black text-gray-400 px-1">
-                        تمام زمرے ({categories.length})
+                        All Categories ({categories.length})
                     </h2>
                     {categories.map(cat => (
                         <div key={cat.id} className="bg-white border border-gray-100 rounded-[1.5rem] overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-                            <div className="flex flex-row-reverse items-center justify-between px-7 py-5 border-b border-gray-50">
-                                <div className="flex flex-row-reverse items-center gap-3">
+                            <div className="flex items-center justify-between px-7 py-5 border-b border-gray-50">
+                                <div className="flex items-center gap-3">
                                     <div className="w-9 h-9 bg-primary/10 rounded-xl flex items-center justify-center">
                                         <Tag size={16} className="text-primary" />
                                     </div>
-                                    <div className="text-right">
-                                        <h3 className="font-black text-gray-900 text-base">{cat.name}</h3>
+                                    <div>
+                                        <h3 dir="rtl" className="font-black text-gray-900 text-base">{cat.name}</h3>
                                         <span className="text-[10px] text-gray-400 font-bold">
-                                            {cat.subCategories.length} ذیلی زمرے
+                                            {cat.subCategories.length} sub-categories
                                         </span>
                                     </div>
                                 </div>
                                 <button
                                     onClick={() => handleDeleteCategory(cat.id, cat.name)}
+                                    title="Delete category"
                                     className="p-2.5 rounded-xl text-gray-300 hover:text-red-500 hover:bg-red-50 transition-all"
                                 >
                                     <Trash2 size={16} />
@@ -233,13 +234,14 @@ const ManageCategories: React.FC = () => {
                                     {cat.subCategories.map(sub => (
                                         <span
                                             key={sub}
-                                            className="group flex flex-row-reverse items-center gap-1.5 bg-gray-50 border border-gray-100 text-gray-700 px-3 py-1.5 rounded-full text-xs font-bold hover:border-red-200 hover:bg-red-50 transition-all"
+                                            dir="rtl"
+                                            className="group flex items-center gap-1.5 bg-gray-50 border border-gray-100 text-gray-700 px-3 py-1.5 rounded-full text-xs font-bold hover:border-red-200 hover:bg-red-50 transition-all"
                                         >
                                             <ChevronRight size={11} className="text-primary rotate-180" />
                                             {sub}
                                             <button
                                                 onClick={() => handleDeleteSub(cat, sub)}
-                                                className="ml-1 text-gray-300 group-hover:text-red-400 transition-colors"
+                                                className="mr-1 text-gray-300 group-hover:text-red-400 transition-colors"
                                             >
                                                 <X size={12} />
                                             </button>
@@ -248,13 +250,14 @@ const ManageCategories: React.FC = () => {
                                 </div>
 
                                 {addingSubFor === cat.id ? (
-                                    <div className="flex flex-row-reverse items-center gap-2 mt-2">
+                                    <div className="flex items-center gap-2 mt-2">
                                         <input
                                             type="text"
                                             value={subInputFor}
                                             onChange={e => setSubInputFor(e.target.value)}
                                             onKeyDown={e => e.key === 'Enter' && handleAddSubToExisting(cat)}
-                                            placeholder="نیا ذیلی زمرہ..."
+                                            placeholder="New sub-category..."
+                                            dir="rtl"
                                             autoFocus
                                             className="flex-1 text-sm px-4 py-2.5 rounded-xl border border-gray-200 focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none font-bold text-right"
                                         />
@@ -262,21 +265,21 @@ const ManageCategories: React.FC = () => {
                                             onClick={() => handleAddSubToExisting(cat)}
                                             className="px-4 py-2.5 bg-primary text-white rounded-xl text-xs font-black hover:bg-primary/90 transition-all"
                                         >
-                                            شامل
+                                            Add
                                         </button>
                                         <button
                                             onClick={() => { setAddingSubFor(null); setSubInputFor(''); }}
                                             className="px-3 py-2.5 bg-gray-100 text-gray-500 rounded-xl text-xs font-black hover:bg-gray-200 transition-all"
                                         >
-                                            منسوخ
+                                            Cancel
                                         </button>
                                     </div>
                                 ) : (
                                     <button
                                         onClick={() => { setAddingSubFor(cat.id); setSubInputFor(''); }}
-                                        className="flex flex-row-reverse items-center gap-1.5 text-xs text-primary font-black hover:underline mt-1"
+                                        className="flex items-center gap-1.5 text-xs text-primary font-black hover:underline mt-1"
                                     >
-                                        <Plus size={13} /> ذیلی زمرہ شامل کریں
+                                        <Plus size={13} /> Add sub-category
                                     </button>
                                 )}
                             </div>
@@ -287,54 +290,56 @@ const ManageCategories: React.FC = () => {
 
             {/* Create New Category */}
             <div className="bg-white border-2 border-dashed border-primary/30 rounded-[2rem] p-8 space-y-6">
-                <div className="flex flex-row-reverse items-center gap-3 mb-2">
+                <div className="flex items-center gap-3 mb-2">
                     <div className="w-9 h-9 bg-primary rounded-xl flex items-center justify-center">
                         <Plus size={18} className="text-white" />
                     </div>
-                    <div className="text-right">
-                        <h2 className="text-base font-black text-gray-900">نیا زمرہ بنائیں</h2>
-                        <p className="text-[11px] text-gray-400 font-bold">اپنی مرضی کا زمرہ اور ذیلی زمرے شامل کریں</p>
+                    <div>
+                        <h2 className="text-base font-black text-gray-900">Create New Category</h2>
+                        <p className="text-[11px] text-gray-400 font-bold">Add a custom category with sub-categories</p>
                     </div>
                 </div>
 
                 <div>
-                    <label className="text-[11px] font-black text-gray-400 block mb-2 text-right">
-                        زمرے کا نام *
+                    <label className="text-[11px] font-black text-gray-400 block mb-2">
+                        Category Name *
                     </label>
                     <input
                         type="text"
                         value={newCatName}
                         onChange={e => setNewCatName(e.target.value)}
                         className="w-full px-5 py-3.5 rounded-xl border border-gray-200 focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none font-bold text-sm text-right"
-                        placeholder="مثال: کاروبار و معیشت"
+                        dir="rtl"
+                        placeholder="e.g. کاروبار و معیشت"
                     />
                 </div>
 
                 <div>
-                    <label className="text-[11px] font-black text-gray-400 block mb-2 text-right">
-                        ذیلی زمرے (Enter دبائیں یا "شامل" کریں)
+                    <label className="text-[11px] font-black text-gray-400 block mb-2">
+                        Sub-categories (press Enter or click "Add")
                     </label>
-                    <div className="flex flex-row-reverse gap-2 mb-3">
+                    <div className="flex gap-2 mb-3">
                         <input
                             type="text"
                             value={newSubInput}
                             onChange={e => setNewSubInput(e.target.value)}
                             onKeyDown={e => e.key === 'Enter' && (e.preventDefault(), handleAddSub())}
                             className="flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none font-bold text-sm text-right"
-                            placeholder="مثال: مارکیٹ خبریں"
+                            dir="rtl"
+                            placeholder="e.g. مارکیٹ خبریں"
                         />
                         <button
                             type="button"
                             onClick={handleAddSub}
                             className="px-5 py-3 bg-gray-900 text-white rounded-xl text-xs font-black hover:bg-primary transition-all"
                         >
-                            شامل
+                            Add
                         </button>
                     </div>
                     {newSubList.length > 0 && (
                         <div className="flex flex-wrap gap-2">
                             {newSubList.map(s => (
-                                <span key={s} className="flex flex-row-reverse items-center gap-1.5 bg-primary/10 text-primary px-3 py-1.5 rounded-full text-xs font-bold">
+                                <span key={s} dir="rtl" className="flex items-center gap-1.5 bg-primary/10 text-primary px-3 py-1.5 rounded-full text-xs font-bold">
                                     {s}
                                     <button onClick={() => setNewSubList(newSubList.filter(x => x !== s))}>
                                         <X size={12} />
@@ -348,14 +353,14 @@ const ManageCategories: React.FC = () => {
                 <button
                     onClick={handleCreateCategory}
                     disabled={!newCatName.trim() || saving}
-                    className="w-full flex flex-row-reverse items-center justify-center gap-3 bg-primary text-white py-5 rounded-2xl font-black text-base hover:bg-black transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-xl shadow-primary/20"
+                    className="w-full flex items-center justify-center gap-3 bg-primary text-white py-5 rounded-2xl font-black text-base hover:bg-black transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-xl shadow-primary/20"
                 >
                     {saving ? (
                         <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                     ) : (
                         <>
                             <CheckCircle2 size={18} />
-                            زمرہ بنائیں
+                            Create Category
                         </>
                     )}
                 </button>

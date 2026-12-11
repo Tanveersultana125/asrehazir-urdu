@@ -171,7 +171,7 @@ export function CategoryGridSection({ category, items, formatTime }: CategoryGri
                     </Link>
                 )) : (
                     <div className="col-span-1 md:col-span-2 py-10 text-center border border-dashed border-gray-100 rounded-2xl">
-                        <p className="text-gray-400 font-sans text-sm font-bold opacity-60">کوئی خبر دستیاب نہیں ہے</p>
+                        <p className="text-gray-700 font-sans text-sm font-bold">کوئی خبر دستیاب نہیں ہے</p>
                     </div>
                 )}
             </div>

@@ -30,8 +30,8 @@ export function AdBlock({
     if (!ad) {
         return (
             <div className={`w-full bg-gray-100 border border-dashed border-gray-300 flex flex-col justify-center items-center py-10 my-8 transition-colors rounded-xl px-4 text-center ${className}`}>
-                <span className="text-[12px] text-gray-400 tracking-widest font-sans mb-1">اسپانسر شدہ سیکشن</span>
-                <div className="text-gray-200 font-bold text-xl tracking-widest">{label}</div>
+                <span className="text-[12px] text-gray-600 tracking-widest font-sans mb-1">اسپانسر شدہ سیکشن</span>
+                <div className="text-gray-500 font-bold text-xl tracking-widest">{label}</div>
             </div>
         );
     }

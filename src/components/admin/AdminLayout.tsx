@@ -27,24 +27,24 @@ const AdminLayout: React.FC = () => {
     const isActive = (path: string) => location.pathname === path;
 
     const navItems = [
-        { path: '/admin', label: 'ڈیش بورڈ', icon: <LayoutDashboard size={18} /> },
-        { path: '/admin/add-news', label: 'نیوز ڈیسک', icon: <PlusSquare size={18} /> },
-        { path: '/admin/manage', label: 'آرکائیو', icon: <FileText size={18} /> },
-        { path: '/admin/categories', label: 'زمرے', icon: <FolderOpen size={18} /> },
-        { path: '/admin/ads', label: 'اشتہارات', icon: <Megaphone size={18} /> },
+        { path: '/admin', label: 'Dashboard', icon: <LayoutDashboard size={18} /> },
+        { path: '/admin/add-news', label: 'News Desk', icon: <PlusSquare size={18} /> },
+        { path: '/admin/manage', label: 'Archives', icon: <FileText size={18} /> },
+        { path: '/admin/categories', label: 'Categories', icon: <FolderOpen size={18} /> },
+        { path: '/admin/ads', label: 'Ads Manager', icon: <Megaphone size={18} /> },
         ...(userData?.role === 'admin' ? [
-            { path: '/admin/users', label: 'ایڈمن کی درخواستیں', icon: <Zap size={18} /> },
-            { path: '/admin/settings', label: 'ترتیبات', icon: <Settings size={18} /> }
+            { path: '/admin/users', label: 'Admin Requests', icon: <Zap size={18} /> },
+            { path: '/admin/settings', label: 'App Settings', icon: <Settings size={18} /> }
         ] : []),
     ];
 
     return (
-        <div className="flex h-screen bg-white transition-colors duration-500 font-serif overflow-hidden" dir="rtl">
+        <div className="flex h-screen bg-white transition-colors duration-500 overflow-hidden" dir="ltr">
             {/* Sidebar Desktop & Mobile */}
             <aside className={`
-                fixed inset-y-0 right-0 z-40 w-72 bg-white border-l border-gray-100 flex flex-col shadow-xl transition-transform duration-300 transform
+                fixed inset-y-0 left-0 z-40 w-72 bg-white border-r border-gray-100 flex flex-col shadow-xl transition-transform duration-300 transform
                 lg:translate-x-0 lg:static lg:inset-0
-                ${isMobileSidebarOpen ? 'translate-x-0' : 'translate-x-full'}
+                ${isMobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'}
             `}>
                 <div className="p-8 border-b border-gray-50 flex items-center justify-between">
                     <div className="flex items-center gap-3">
@@ -52,8 +52,8 @@ const AdminLayout: React.FC = () => {
                             <ShieldCheck className="text-white" size={24} />
                         </div>
                         <div>
-                            <h2 className="text-xl font-black text-gray-900 uppercase tracking-tighter leading-none">عصرِ حاضر</h2>
-                            <span className="text-[10px] font-black text-primary uppercase tracking-widest">کنٹرول سینٹر</span>
+                            <h2 className="text-xl font-black text-gray-900 uppercase tracking-tighter leading-none">Asre Hazir</h2>
+                            <span className="text-[10px] font-black text-primary uppercase tracking-widest">Control Center</span>
                         </div>
                     </div>
                     <button onClick={() => setIsMobileSidebarOpen(false)} className="lg:hidden p-2 text-gray-400 hover:text-primary">
@@ -63,14 +63,14 @@ const AdminLayout: React.FC = () => {
 
                 <div className="flex-1 overflow-y-auto px-4 py-8 space-y-8">
                     <div>
-                        <p className="px-4 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">آپریشنز</p>
+                        <p className="px-4 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Operations</p>
                         <nav className="space-y-1.5">
                             {navItems.map((item) => (
                                 <Link
                                     key={item.path}
                                     to={item.path}
                                     onClick={() => setIsMobileSidebarOpen(false)}
-                                    className={`flex items-center space-x-3 space-x-reverse px-4 py-3.5 rounded-2xl transition-all duration-300 group ${isActive(item.path)
+                                    className={`flex items-center space-x-3 px-4 py-3.5 rounded-2xl transition-all duration-300 group ${isActive(item.path)
                                         ? 'bg-primary text-white shadow-lg shadow-primary/20'
                                         : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'
                                         }`}
@@ -85,15 +85,15 @@ const AdminLayout: React.FC = () => {
                     </div>
 
                     <div>
-                        <p className="px-4 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">پلیٹ فارم</p>
+                        <p className="px-4 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Platform</p>
                         <nav className="space-y-1.5">
                             <Link
                                 to="/"
                                 onClick={() => setIsMobileSidebarOpen(false)}
-                                className="flex items-center space-x-3 space-x-reverse px-4 py-3.5 rounded-2xl text-gray-500 hover:bg-gray-50 hover:text-gray-900 transition-all group"
+                                className="flex items-center space-x-3 px-4 py-3.5 rounded-2xl text-gray-500 hover:bg-gray-50 hover:text-gray-900 transition-all group"
                             >
                                 <Home size={18} className="group-hover:text-primary transition-colors" />
-                                <span className="text-sm font-bold tracking-tight">مین پورٹل</span>
+                                <span className="text-sm font-bold tracking-tight">Main Portal</span>
                             </Link>
                         </nav>
                     </div>
@@ -106,19 +106,19 @@ const AdminLayout: React.FC = () => {
                                 {auth.currentUser?.displayName?.[0] || 'A'}
                             </div>
                             <div className="overflow-hidden">
-                                <p className="text-sm font-black text-gray-900 truncate uppercase tracking-tight">{auth.currentUser?.displayName || 'ایڈمن'}</p>
+                                <p className="text-sm font-black text-gray-900 truncate uppercase tracking-tight">{auth.currentUser?.displayName || 'Admin'}</p>
                                 <p className="text-[10px] text-green-500 font-bold flex items-center gap-1 uppercase tracking-widest">
-                                    <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> مجاز صارف
+                                    <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> Authorized
                                 </p>
                             </div>
                         </div>
                     </div>
                     <button
                         onClick={handleLogoutClick}
-                        className="w-full flex items-center justify-center space-x-2 space-x-reverse p-3.5 rounded-2xl bg-gray-100 text-gray-600 hover:bg-primary/10 hover:text-primary transition-all font-black uppercase tracking-widest text-[10px]"
+                        className="w-full flex items-center justify-center space-x-2 p-3.5 rounded-2xl bg-gray-100 text-gray-600 hover:bg-primary/10 hover:text-primary transition-all font-black uppercase tracking-widest text-[10px]"
                     >
                         <LogOut size={16} />
-                        <span>سائن آؤٹ کریں</span>
+                        <span>Sign Out</span>
                     </button>
                 </div>
             </aside>
@@ -129,7 +129,7 @@ const AdminLayout: React.FC = () => {
                     <div className="w-8 h-8 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
                         <ShieldCheck className="text-white" size={18} />
                     </div>
-                    <span className="text-sm font-black text-gray-900 uppercase tracking-tighter">عصرِ حاضر</span>
+                    <span className="text-sm font-black text-gray-900 uppercase tracking-tighter">Asre Hazir</span>
                 </div>
                 <button
                     onClick={() => setIsMobileSidebarOpen(true)}
@@ -146,9 +146,9 @@ const AdminLayout: React.FC = () => {
                     {/* Top Bar */}
                     <div className="flex items-center justify-between mb-8 pb-6 border-b border-gray-200/50">
                         <div className="flex items-center gap-2 text-[10px] uppercase font-black tracking-[0.2em] text-gray-400">
-                            <span className="text-gray-900 italic">{location.pathname.split('/').pop()?.replace('-', ' ') || 'ڈیش بورڈ'}</span>
+                            <span className="text-gray-900 italic">{location.pathname.split('/').pop()?.replace('-', ' ') || 'Dashboard'}</span>
                             <span className="text-primary">/</span>
-                            <span>ایڈمن</span>
+                            <span>Admin</span>
                         </div>
                         <div className="hidden sm:flex items-center gap-4">
                             <span className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 bg-gray-100 px-3 py-1.5 rounded-full">v1.2.4 Active</span>
@@ -174,10 +174,10 @@ const AdminLayout: React.FC = () => {
                 isOpen={isLogoutModalOpen}
                 onClose={() => setIsLogoutModalOpen(false)}
                 onConfirm={confirmLogout}
-                title="سائن آؤٹ کریں"
-                message="کیا آپ واقعی سائن آؤٹ کرنا چاہتے ہیں؟ آپ کو ایڈمن پینل تک رسائی کے لیے دوبارہ لاگ ان کرنا پڑے گا۔"
-                confirmText="سائن آؤٹ"
-                cancelText="منسوخ کریں"
+                title="Sign Out"
+                message="Are you sure you want to sign out? You will need to log in again to access the admin panel."
+                confirmText="Sign Out"
+                cancelText="Cancel"
             />
         </div>
     );
