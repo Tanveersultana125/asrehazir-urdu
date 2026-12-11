@@ -41,7 +41,7 @@ const renderContentWithAds = (content: string, fontClass: string, postAdImageUrl
         .filter(Boolean);
 
     if (paragraphs.length === 0) {
-        return <div className={`article-content text-gray-800 leading-[2.2] mb-6 text-xl md:text-2xl ${fontClass}`} dangerouslySetInnerHTML={{ __html: sanitized }} />;
+        return <div className={`article-content text-gray-800 leading-[2.7] mb-6 text-xl md:text-2xl ${fontClass}`} dangerouslySetInnerHTML={{ __html: sanitized }} />;
     }
 
     // Determine where to split (after 2 paragraphs if possible, else after 1)
@@ -50,7 +50,7 @@ const renderContentWithAds = (content: string, fontClass: string, postAdImageUrl
     const secondPart = paragraphs.slice(splitIndex).join('');
 
     return (
-        <div className={`article-content text-gray-800 leading-[2.2] mb-6 text-xl md:text-2xl ${fontClass}`}>
+        <div className={`article-content text-gray-800 leading-[2.7] mb-6 text-xl md:text-2xl ${fontClass}`}>
             <div dangerouslySetInnerHTML={{ __html: firstPart }} />
             <div className="my-10">
                 {postAdImageUrl ? (
