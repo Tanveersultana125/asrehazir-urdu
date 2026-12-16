@@ -9,6 +9,7 @@ import DOMPurify from 'dompurify';
 import LiveBlog from '../components/live/LiveBlog';
 import SocialShare, { WhatsAppChannelButton } from '../components/SocialShare';
 import { useMetaTags } from '../hooks/useMetaTags';
+import { publicUrl } from '../lib/siteUrl';
 
 const getCategoryPath = (category: string) => {
     const cat = category.toLowerCase();
@@ -134,7 +135,7 @@ const ArticleDetail: React.FC = () => {
         title: article?.title ? `${article.title} - عصر حاضر` : 'عصر حاضر نیوز',
         description: article?.content?.replace(/<[^>]*>/g, '').slice(0, 160),
         image: article?.imageUrl,
-        url: window.location.href
+        url: publicUrl()
     });
 
     useEffect(() => {
@@ -163,7 +164,7 @@ const ArticleDetail: React.FC = () => {
     };
 
     const handleShare = (platform: string) => {
-        const url = window.location.href;
+        const url = publicUrl();
         const title = article?.title || 'عصر حاضر نیوز';
 
         if (platform === 'facebook') {
@@ -290,7 +291,7 @@ const ArticleDetail: React.FC = () => {
                         <LiveBlog articleId={article.id} articleTitle={article.title} isLive={!!(article.showInLive || article.isLive)} />
 
                         {/* Social Share Section (Dynamic) */}
-                        <SocialShare url={window.location.href} title={article.title} />
+                        <SocialShare url={publicUrl()} title={article.title} />
 
                         {/* Article Footer */}
                         <div className="mt-16 pt-8 border-t border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-6">
