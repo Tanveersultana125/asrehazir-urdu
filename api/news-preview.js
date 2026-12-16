@@ -1,6 +1,7 @@
-// Serves /news/:id to link-preview crawlers (WhatsApp, Facebook, X, Telegram…)
-// with Open Graph tags filled from the article, so shared links show a card.
-// Normal visitors never hit this: vercel.json only routes crawler user-agents here.
+// Serves every /news/:id page: the normal app shell, with Open Graph tags filled
+// from the article so shared links show a card (title + news image).
+// All requests come here, not only known crawler user-agents, because WhatsApp
+// Desktop/Web fetch previews with an ordinary browser user-agent.
 
 const PROJECT_ID = process.env.VITE_FIREBASE_PROJECT_ID || 'asrehazirurdu';
 const SITE_NAME = 'عصر حاضر - اردو';
