@@ -9,6 +9,7 @@ import EditNewsModal from '../../components/admin/EditNewsModal';
 import ConfirmationModal from '../../components/admin/ConfirmationModal';
 import Toast from '../../components/ui/Toast';
 import { publicUrl } from '../../lib/siteUrl';
+import { warmSharePreview } from '../../lib/sharePreview';
 
 const ManageNews: React.FC = () => {
     const navigate = useNavigate();
@@ -54,7 +55,8 @@ const ManageNews: React.FC = () => {
         }
     };
 
-    const handleCopyLink = (id: string) => {
+    const handleCopyLink = (id: string, imageUrl?: string) => {
+        warmSharePreview(id, imageUrl);
         const url = publicUrl(`/news/${id}`);
         navigator.clipboard.writeText(url);
         setCopiedId(id);
@@ -173,7 +175,7 @@ const ManageNews: React.FC = () => {
                                                     <ExternalLink size={18} />
                                                 </button>
                                                 <button
-                                                    onClick={() => handleCopyLink(item.id)}
+                                                    onClick={() => handleCopyLink(item.id, item.imageUrl)}
                                                     className={`p-3 rounded-xl transition-all shadow-sm ${copiedId === item.id ? 'bg-green-500 text-white' : 'bg-gray-50 text-gray-500 hover:text-primary hover:bg-primary/5'}`}
                                                     title="Copy link"
                                                 >
